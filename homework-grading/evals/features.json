@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "features": [
+    {"key":"single_page","owner":"teacher","kind":"semantic","risk":"high","criteria":["ocr_fidelity","annotation_location","annotation_evidence","no_fabrication"]},
+    {"key":"draft_import","owner":"teacher","kind":"semantic","risk":"high","criteria":["group_membership","page_order","title","student_identity","uncertainty"]},
+    {"key":"draft_polish","owner":"teacher","kind":"semantic","risk":"high","criteria":["original_fidelity","revision_quality","change_explanation","no_fabrication"]},
+    {"key":"composition_import","owner":"teacher","kind":"semantic","risk":"high","criteria":["group_membership","page_order","title","student_identity","sideways_page","missing_page"]},
+    {"key":"composition_score","owner":"teacher","kind":"semantic","risk":"high","criteria":["rubric_score","annotation_evidence","annotation_location","review_state","optional_mark_failure"]},
+    {"key":"composition_score_mark","owner":"teacher","kind":"semantic","risk":"high","criteria":["title_region","rotation","grade_threshold","red_grade_visibility","hidden_from_note_list"]},
+    {"key":"timed_grouping","owner":"teacher","kind":"semantic","risk":"high","criteria":["group_membership","page_order","student_identity","unreadable_page","pdf_pages"]},
+    {"key":"timed_homework","owner":"teacher","kind":"semantic","risk":"high","criteria":["question_extraction","answer_fidelity","rubric_score","blank_or_unreadable_zero","integer_default_points","total_score"]},
+    {"key":"homework_design","owner":"teacher","kind":"semantic","risk":"medium","criteria":["source_support","grade_fit","time_fit","difficulty","rights_boundary"]},
+    {"key":"model_probe","owner":"platform_admin","kind":"contract","risk":"medium","criteria":["connectivity","structured_output","credential_boundary"]},
+    {"key":"accounts","owner":"platform_admin","kind":"contract","risk":"high","criteria":["role_isolation","password_reset","school_scope"]},
+    {"key":"school_management","owner":"platform_admin","kind":"contract","risk":"high","criteria":["school_lifecycle","class_structure","teacher_assignment","concurrency_limit"]},
+    {"key":"roster","owner":"school_admin","kind":"contract","risk":"high","criteria":["student_number","duplicate_handling","class_scope","import_export"]},
+    {"key":"permissions","owner":"platform_admin","kind":"contract","risk":"high","criteria":["role_policy","cross_school_denial","audit"]},
+    {"key":"teaching_cycles","owner":"teacher","kind":"contract","risk":"medium","criteria":["draft_save","class_scope","revision_history"]},
+    {"key":"talks","owner":"teacher","kind":"contract","risk":"high","criteria":["student_scope","record_fidelity","trend_on_demand"]},
+    {"key":"parent_homework","owner":"teacher","kind":"contract","risk":"high","criteria":["device_scope","assignment_access","expiry"]},
+    {"key":"homework_assignment","owner":"teacher","kind":"contract","risk":"medium","criteria":["assignment_scope","student_visibility","status_tracking"]},
+    {"key":"student_portal","owner":"teacher","kind":"contract","risk":"medium","criteria":["student_identity","own_data_only","unavailable_state"]},
+    {"key":"teacher_workspace","owner":"teacher","kind":"contract","risk":"medium","criteria":["class_switch","subject_permission","navigation"]},
+    {"key":"search_delete_download","owner":"teacher","kind":"contract","risk":"high","criteria":["search_accuracy","bulk_selection","delete_scope","zip_contents"]},
+    {"key":"ai_usage","owner":"platform_admin","kind":"contract","risk":"medium","criteria":["user_attribution","feature_attribution","token_arithmetic","missing_usage"]},
+    {"key":"agent_selection","owner":"platform_admin","kind":"contract","risk":"high","criteria":["validation_before_activation","prompt_binding","rollback"]},
+    {"key":"performance_monitoring","owner":"platform_admin","kind":"contract","risk":"medium","criteria":["latency_metrics","failure_count","no_student_content"]},
+    {"key":"audit_log","owner":"platform_admin","kind":"contract","risk":"high","criteria":["actor","action","scope","immutability"]},
+    {"key":"image_upload_preview","owner":"teacher","kind":"contract","risk":"medium","criteria":["upload_integrity","thumbnail","loading_or_missing","original_access"]}
+  ]
+}

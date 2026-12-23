@@ -1,0 +1,25 @@
+<view class="work-page">
+  <view class="work-head">
+    <view class="work-heading">{{student?student.name+'的作业':'作业'}}</view>
+    <view class="work-context" wx:if="{{student}}">{{student.schoolName}} · {{student.gradeName}}{{student.className}}</view>
+    <view class="work-tabs" role="tablist" aria-label="作业状态筛选">
+      <view class="work-tab {{filterMode==='all'?'selected':''}}" role="tab" aria-selected="{{filterMode==='all'}}" data-mode="all" bindtap="changeFilter">全部</view>
+      <view class="work-tab {{filterMode==='pending'?'selected':''}}" role="tab" aria-selected="{{filterMode==='pending'}}" data-mode="pending" bindtap="changeFilter">待交</view>
+    </view>
+  </view>
+  <view class="work-content">
+    <view wx:if="{{sharedDay}}" class="work-shared-day"><text>正在查看分享的 {{sharedDay}} 作业</text><view bindtap="clearSharedDay" role="button">查看全部</view></view>
+    <loading-skeleton wx:if="{{loading}}" variant="list"/>
+    <view wx:elif="{{error}}" class="work-empty">{{error}}<button class="work-retry" bindtap="load">重试</button></view>
+    <view wx:elif="{{!displayed.length}}" class="work-empty">{{filterMode==='pending'?'没有待交作业':'暂无作业'}}</view>
+    <view wx:for="{{displayed}}" wx:key="id" class="work-card" data-id="{{item.id}}" bindtap="open" role="button" aria-label="查看{{item.title}}，{{item.statusLabel}}">
+      <view class="work-card-top"><view class="work-card-icon">▤</view><view class="work-card-title">{{item.title}}</view><view class="work-card-status {{item.collection_status==='submitted'||item.collection_status==='late'||item.collection_status==='paper_received'||item.collection_status==='exempt'?'done':''}}">{{item.statusLabel}}</view></view>
+      <view class="work-card-meta"><text>科目：{{item.subject_name||item.subject_code||'未提供'}}</text><text>教师：{{item.teacher_name||'未提供'}}</text></view>
+      <view class="work-card-day">{{item.assignedDay}}</view>
+      <view class="work-card-bottom"><text>{{item.parent_upload_enabled?'可拍照提交':'由教师在校收取'}}</text><view class="work-card-action">{{item.collection_status==='pending'||item.collection_status==='draft'||item.collection_status==='missing'?'去提交':'查看'}} <text>›</text></view></view>
+      <view wx:if="{{item.due_at}}" class="work-card-due">截止：{{item.due_at}}</view>
+    </view>
+    <view wx:if="{{!loading&&!error&&(page>1||hasMore)}}" class="work-pager"><button data-step="-1" bindtap="pageChanged" disabled="{{page===1}}">上一页</button><text>第 {{page}} 页</text><button data-step="1" bindtap="pageChanged" disabled="{{!hasMore}}">下一页</button></view>
+  </view>
+</view>
+<bottom-nav role="parent" current="work"/>

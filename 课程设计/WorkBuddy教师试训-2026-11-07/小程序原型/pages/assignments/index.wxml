@@ -1,0 +1,32 @@
+<view class="work-page">
+  <view class="work-head">
+    <view class="work-heading">{{displayName?displayName+'的作业':'作业'}}</view>
+    <view class="work-context">布置作业，查看班级收件情况</view>
+    <view class="work-tabs" role="tablist" aria-label="作业状态筛选">
+      <view class="work-tab {{filterMode==='all'?'selected':''}}" role="tab" aria-selected="{{filterMode==='all'}}" data-mode="all" bindtap="changeFilter">全部</view>
+      <view class="work-tab {{filterMode==='pending'?'selected':''}}" role="tab" aria-selected="{{filterMode==='pending'}}" data-mode="pending" bindtap="changeFilter">未收齐</view>
+    </view>
+  </view>
+  <view class="work-content">
+    <loading-skeleton wx:if="{{loading}}" variant="list"/>
+    <view wx:if="{{error}}" class="work-error" role="alert">{{error}}</view>
+    <block wx:if="{{!loading}}">
+      <view wx:if="{{!classes.length}}" class="work-empty">尚未分配负责班级</view>
+      <block wx:else>
+        <view class="work-filter-row"><text>负责班级</text><picker range="{{classes}}" range-key="name" value="{{classIndex}}" data-field="classIndex" bindchange="pick"><view class="work-select">{{classes[classIndex].grade_name}} · {{classes[classIndex].name}} <text>⌄</text></view></picker></view>
+        <view class="work-actions"><button class="work-blue-button" bindtap="openComposer">布置作业</button><button class="work-white-button" bindtap="shareDay">分享今日作业</button></view>
+        <loading-skeleton wx:if="{{querying}}" variant="list"/>
+        <view wx:elif="{{!displayed.length}}" class="work-empty">{{filterMode==='pending'?'没有未收齐作业':'暂无作业'}}</view>
+        <view wx:for="{{displayed}}" wx:key="id" class="work-card" data-id="{{item.id}}" bindtap="open" role="button" aria-label="查看{{item.title}}收件情况">
+          <view class="work-card-top"><view class="work-card-icon">▤</view><view class="work-card-title">{{item.title}}</view><view class="work-card-status {{item.submitted_count+item.paper_received_count>=item.target_count?'done':''}}">{{item.submitted_count+item.paper_received_count>=item.target_count?'已收齐':'收件中'}}</view></view>
+          <view class="work-card-meta"><text>科目：{{item.subject_name||item.subject_code||'未提供'}}</text><text>教师：{{item.teacher_name||'未提供'}}</text></view>
+          <view class="work-card-day">{{item.assignedDay}}</view>
+          <view class="work-card-bottom"><text>已交照片 {{item.submitted_count}}/{{item.target_count}} 人</text><view class="work-card-action">查看 <text>›</text></view></view>
+          <view class="work-card-due">逾期未交 {{item.missing_count}} 人</view>
+        </view>
+        <view wx:if="{{page>1||hasMore}}" class="work-pager"><button data-step="-1" bindtap="pageChanged" disabled="{{page===1||querying}}">上一页</button><text>第 {{page}} 页</text><button data-step="1" bindtap="pageChanged" disabled="{{!hasMore||querying}}">下一页</button></view>
+      </block>
+    </block>
+  </view>
+</view>
+<bottom-nav role="teacher" current="work"/>

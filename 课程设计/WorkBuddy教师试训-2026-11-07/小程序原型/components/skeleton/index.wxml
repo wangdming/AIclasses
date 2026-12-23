@@ -1,0 +1,20 @@
+<view class="skeleton" aria-label="正在加载内容">
+  <view class="skeleton-card">
+    <view class="skeleton-bar skeleton-title"></view>
+    <view class="skeleton-bar skeleton-wide"></view>
+    <view class="skeleton-bar skeleton-medium"></view>
+  </view>
+  <view class="skeleton-card" wx:if="{{variant==='form'||variant==='detail'}}">
+    <view class="skeleton-bar skeleton-medium"></view>
+    <view class="skeleton-bar skeleton-field"></view>
+    <view class="skeleton-bar skeleton-medium"></view>
+    <view class="skeleton-bar skeleton-field"></view>
+    <view class="skeleton-bar skeleton-button"></view>
+  </view>
+  <view class="skeleton-card" wx:else>
+    <view class="skeleton-bar skeleton-title"></view>
+    <view class="skeleton-bar skeleton-row"></view>
+    <view class="skeleton-bar skeleton-row"></view>
+    <view class="skeleton-bar skeleton-row"></view>
+  </view>
+</view>

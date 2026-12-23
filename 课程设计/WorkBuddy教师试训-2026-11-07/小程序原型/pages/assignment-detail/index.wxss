@@ -1,0 +1,10 @@
+@import "../../native.wxss";
+.assignment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px}
+.assignment-student{position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-width:0;min-height:58px;padding:10px 17px 10px 8px;border:1px solid #d9e5ed;border-radius:11px;background:#f9fbfd;text-align:center}
+.assignment-student:active{background:#eef7ff}
+.assignment-student.received{border-color:#c5e5d3;background:#eaf8ef}
+.assignment-student.overdue{border-color:#f0cece;background:#fff0ef}
+.assignment-name{min-width:0;overflow-wrap:anywhere;color:#273744;font-size:15px;line-height:1.35}
+.assignment-check{position:absolute;right:4px;top:3px;display:flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#e1e6eb;color:#7e8994;font-size:12px;font-weight:600;line-height:1}
+.assignment-check.received{background:#d2efdd;color:#248751}
+.assignment-check.overdue{background:#f8dbd9;color:#c9575d}

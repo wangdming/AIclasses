@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "分享每日作业",
+  "usingComponents": {
+    "loading-skeleton": "/components/skeleton/index"
+  }
+}

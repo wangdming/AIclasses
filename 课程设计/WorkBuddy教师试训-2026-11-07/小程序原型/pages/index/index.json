@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "loading-skeleton": "/components/skeleton/index"
+  },
+  "navigationBarTitleText": "课业时修"
+}

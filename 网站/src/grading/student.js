@@ -1,0 +1,9 @@
+const base='/grading-api/api/v1/identity';
+(async()=>{try{const token=sessionStorage.getItem('wswy_role_token');const response=await fetch(base+'/session',{credentials:'same-origin',headers:token?{Authorization:'Bearer '+token}:{}});if(!response.ok)throw new Error('未登录');const data=await response.json();if(data.user.mustChangePassword){location.replace('/grading/account.html');return;}if(data.user.role!=='student')throw new Error('请选择学生身份');const dashboardResponse=await fetch(base+'/student-dashboard',{credentials:'same-origin',headers:token?{Authorization:'Bearer '+token}:{}});if(!dashboardResponse.ok)throw new Error('暂时无法加载学习记录');const dashboard=await dashboardResponse.json();document.getElementById('student-profile').textContent=`${data.user.displayName} · ${data.user.organizationName}`;document.getElementById('student-class').textContent=dashboard.class?`${dashboard.class.grade_name} · ${dashboard.class.class_name}`:'班级信息待完善';for(const [id,value] of [['student-homework',dashboard.growth.homeworkCompleted],['student-exams',dashboard.growth.examsCompleted],['student-revisions',dashboard.growth.revisionsCompleted],['student-days',dashboard.growth.learningDays]]){
+    const node=document.getElementById(id);
+    node.parentElement.hidden=value==null;
+    window.growthCount(node,value);
+  }
+  document.querySelector('.student-stats-note').hidden=!!document.querySelector('.future-stat:not([hidden])');
+  document.getElementById('student-panel').hidden=false;document.getElementById('student-stats').hidden=false;}catch{document.getElementById('denied').hidden=false;}})();
+document.getElementById('logout').onclick=async()=>{await fetch(base+'/logout',{method:'POST',credentials:'same-origin'}).catch(()=>{});sessionStorage.removeItem('wswy_role_token');location.href='/grading/account.html';};

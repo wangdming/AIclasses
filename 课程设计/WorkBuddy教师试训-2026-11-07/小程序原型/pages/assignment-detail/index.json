@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "作业收取情况",
+  "usingComponents": {
+    "loading-skeleton": "/components/skeleton/index"
+  }
+}

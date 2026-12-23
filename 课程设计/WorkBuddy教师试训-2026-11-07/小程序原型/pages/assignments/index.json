@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "收作业",
+  "usingComponents": {
+    "loading-skeleton": "/components/skeleton/index",
+    "bottom-nav": "/components/bottom-nav/index"
+  }
+}

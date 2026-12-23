@@ -1,0 +1,9 @@
+<view class="native-page">
+  <loading-skeleton wx:if="{{loading}}" variant="detail"/>
+  <view wx:if="{{error}}" class="native-error" role="alert">{{error}}<button class="native-secondary" bindtap="load">重试</button></view>
+  <block wx:if="{{!loading&&homework}}">
+    <view class="native-card"><view class="native-title">{{homework.title}}</view><view class="native-help">{{homework.assignedDay}} · {{homework.grade_name}} {{homework.class_name}} · {{homework.status==='closed'?'已结束':'收件中'}}</view><view class="native-help">{{homework.instructions}}</view></view>
+    <view class="native-card"><view class="native-subtitle">提交概览</view><view class="native-list-item">应交 {{summary.target}} 人 · 已提交照片 {{summary.submitted}} 人</view><view class="native-list-item">已收纸本 {{summary.paper_received}} 人 · 逾期未交 {{summary.missing}} 人</view></view>
+    <view class="native-card"><view class="native-subtitle">学生提交情况</view><view wx:if="{{!students.length}}" class="native-muted">暂无目标学生</view><view wx:else class="assignment-grid"><view wx:for="{{students}}" wx:key="student_id" class="assignment-student {{item.checkTone}}" data-id="{{item.student_id}}" bindtap="preview" role="{{item.photos.length?'button':'text'}}" aria-label="{{item.display_name}}，{{item.statusLabel}}{{item.photos.length?'，点击查看照片':''}}"><text class="assignment-name">{{item.display_name}}</text><text wx:if="{{item.checkSymbol}}" class="assignment-check {{item.checkTone}}" aria-hidden="true">{{item.checkSymbol}}</text></view></view></view>
+  </block>
+</view>

@@ -1,0 +1,18 @@
+<view class="native-page compose-page">
+  <loading-skeleton wx:if="{{loading}}" variant="form"/>
+  <view wx:if="{{error}}" class="native-error" role="alert">{{error}}</view>
+  <view wx:if="{{!loading&&classes.length}}" class="native-card">
+    <view class="native-title">布置作业</view>
+    <view class="native-help">作业发布后，家长可在对应学生的作业页查看并拍照提交。</view>
+    <view class="native-label">班级<text class="required-star">*</text></view>
+    <picker range="{{classes}}" range-key="name" value="{{classIndex}}" data-field="classIndex" bindchange="pick"><view class="native-picker {{invalid.classIndex?'required-invalid':''}} {{invalid.classIndex&&invalidFlash?'required-flash':''}}">{{classes[classIndex].grade_name}} · {{classes[classIndex].name}}</view></picker>
+    <view class="native-label">作业日期<text class="required-star">*</text></view>
+    <picker mode="date" value="{{assignedOn}}" data-field="assignedOn" bindchange="input"><view class="native-picker {{invalid.assignedOn?'required-invalid':''}} {{invalid.assignedOn&&invalidFlash?'required-flash':''}}">{{assignedOn}}</view></picker>
+    <view class="native-label">作业标题<text class="required-star">*</text></view>
+    <input class="native-input {{invalid.title?'required-invalid':''}} {{invalid.title&&invalidFlash?'required-flash':''}}" maxlength="120" placeholder="例如：第 3 课练习" value="{{title}}" data-field="title" bindinput="input"/>
+    <view class="native-label">作业要求</view>
+    <textarea class="compose-textarea" maxlength="3000" placeholder="请写明页码、题目和提交要求" value="{{instructions}}" data-field="instructions" bindinput="input"/>
+    <button class="native-primary" bindtap="publish" loading="{{busy}}" disabled="{{busy}}">发布给全班</button>
+  </view>
+  <view wx:if="{{!loading&&!classes.length}}" class="native-card"><view class="native-muted">{{error?'班级读取失败':'尚未分配负责班级'}}</view><button class="native-secondary" bindtap="load">重试</button></view>
+</view>

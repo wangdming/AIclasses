@@ -1,0 +1,21 @@
+<view class="profile-page">
+  <loading-skeleton wx:if="{{loading}}" variant="form"/>
+  <block wx:else>
+    <view wx:if="{{error}}" class="profile-error">{{error}}<button bindtap="load">重试</button></view>
+    <view class="profile-card">
+      <view class="profile-row"><text>{{role==='parent'?'学生姓名':'教师姓名'}}</text><text class="profile-value">{{name}}</text></view>
+      <view class="profile-row"><text>所在学校</text><text class="profile-value">{{school||'未提供'}}</text></view>
+      <block wx:if="{{role==='parent'}}">
+        <view class="profile-row"><text>所在班级</text><text class="profile-value">{{classLabel||'未提供'}}</text></view>
+        <picker class="profile-relation" range="{{relations}}" value="{{relationIndex<0?0:relationIndex}}" bindchange="pickRelation" disabled="{{saving}}">
+          <view class="profile-row"><text>亲属关系</text><text class="profile-value">{{guardianRelation||'请选择'}}</text><text class="profile-chevron">›</text></view>
+        </picker>
+      </block>
+      <view wx:else class="profile-row"><text>当前身份</text><text class="profile-value">教师</text></view>
+    </view>
+    <view class="profile-actions">
+      <button wx:if="{{role==='parent'}}" class="profile-rebind" bindtap="rebind" disabled="{{saving}}">重新选择学生</button>
+      <button class="profile-logout" bindtap="logout" disabled="{{saving}}">退出登录</button>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,12 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["scores","total","overallComment","annotations"],
+  "properties":{
+    "scores":{"type":"object","additionalProperties":false,"required":["content","structure","language","handwriting"],"properties":{"content":{"type":"integer","minimum":0,"maximum":16},"structure":{"type":"integer","minimum":0,"maximum":8},"language":{"type":"integer","minimum":0,"maximum":12},"handwriting":{"type":"integer","minimum":0,"maximum":4}}},
+    "total":{"type":"integer","minimum":0,"maximum":40},
+    "overallComment":{"type":"string"},
+    "annotations":{"type":"array","maxItems":60,"items":{"type":"object","additionalProperties":false,"required":["page","note","quote","category","anchor"],"properties":{"page":{"type":"integer","minimum":1},"note":{"type":"string"},"quote":{"type":"string"},"category":{"type":"string","enum":["亮点","建议","错字","病句","书写","结构","内容","其他"]},"anchor":{"type":"object","additionalProperties":false,"required":["x","y","w","h"],"properties":{"x":{"type":"number","minimum":0,"maximum":1},"y":{"type":"number","minimum":0,"maximum":1},"w":{"type":"number","minimum":0,"maximum":1},"h":{"type":"number","minimum":0,"maximum":1}}}}}}
+  }
+}

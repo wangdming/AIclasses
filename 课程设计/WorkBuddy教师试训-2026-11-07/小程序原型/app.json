@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/account/index",
+    "pages/assignments/index",
+    "pages/assignment-compose/index",
+    "pages/assignment-detail/index",
+    "pages/daily-share/index",
+    "pages/parent-bind/index",
+    "pages/parent-home/index",
+    "pages/parent-homework/index",
+    "pages/me/index",
+    "pages/profile/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "课业时修",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6f7f9"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "networkTimeout": {
+    "uploadFile": 600000
+  }
+}

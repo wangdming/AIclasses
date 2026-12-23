@@ -1,0 +1,10 @@
+<view class="bottom-nav" role="tablist" aria-label="主导航">
+  <view class="nav-item {{current==='work'?'active':''}}" role="tab" aria-selected="{{current==='work'}}" bindtap="work">
+    <view class="nav-icon work-icon"><view/><view/><view/></view>
+    <text>作业</text>
+  </view>
+  <view class="nav-item {{current==='me'?'active':''}}" role="tab" aria-selected="{{current==='me'}}" bindtap="me">
+    <view class="nav-icon me-icon"><view class="me-head"/><view class="me-body"/></view>
+    <text>我的</text>
+  </view>
+</view>

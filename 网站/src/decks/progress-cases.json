@@ -1,0 +1,50 @@
+[
+  {
+    "title": "苏州 AI 素养大赛：官方获奖名单",
+    "image": "progress-suzhou-awards",
+    "support": "2026年市赛收到346件数字创作、计算思维作品；AI及机器人赛有362队、787名学生。",
+    "status": "振华中学校《ClassToolkit》获市级创意编程特等奖；作品技术细节仍需核对。",
+    "sourceType": "苏州市教育局通知与获奖名单",
+    "url": "https://www.suzhou.gov.cn/szsrmzf/bmwj/202606/904fb618eb714e53a9f8952de54d1ed4.shtml"
+  },
+  {
+    "title": "苏州 AI 与机器人比赛现场",
+    "image": "progress-suzhou-field",
+    "support": "2025年苏州现场赛，590名学生组成268支队伍。",
+    "status": "这是单场赛事规模，不代表全市课程学习成效。",
+    "sourceType": "苏州市教育局报道",
+    "url": "https://jyj.suzhou.gov.cn/szjyj/xxcz/202504/571c3c6f8524401391c539fa2f769b6f.shtml"
+  },
+  {
+    "title": "振华中学：AI 视频创作赛",
+    "image": "progress-suzhou-class",
+    "support": "2026年校内科技节，学生用大模型创作苏州主题短视频。",
+    "status": "这是校内活动和作品案例，不能写成全国获奖。",
+    "sourceType": "苏州市教育局学校活动报道",
+    "url": "https://jyj.suzhou.gov.cn/szjyj/tpxw/202611/c9ccac3020df47ee8619e7d6580ad3a8.shtml"
+  },
+  {
+    "title": "苏州 AI 线上冬令营",
+    "image": "progress-suzhou-camp",
+    "support": "2026年活动覆盖528所学校，超万名学生参与编程和创新实践。",
+    "status": "参与人数不是结课或能力达标人数。",
+    "sourceType": "苏州市教育局报道",
+    "url": "https://jyj.suzhou.gov.cn/szjyj/xxcz/202605/781930d950044f34bcd73b35e343d5cd.shtml"
+  },
+  {
+    "title": "全国青少年 AI 创新挑战赛",
+    "image": "progress-national-challenge",
+    "support": "2026年17万人报名，近8000人入围全国决赛。",
+    "status": "报名数和入围数口径不同，均不是获奖人数。",
+    "sourceType": "主办方公告",
+    "url": "https://www.china61.org.cn/ggqs/2095024.jhtml"
+  },
+  {
+    "title": "CCF 大模型能力认证青少年组",
+    "image": "progress-ccf-rating",
+    "support": "2026年两轮认证后，406人获得一至四级评级。",
+    "status": "社会化能力认证，不是学校考试或升学资格。",
+    "sourceType": "中国计算机学会发布",
+    "url": "https://lmcc.ccf.org.cn/101/1010/10351.html"
+  }
+]

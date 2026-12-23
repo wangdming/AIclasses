@@ -1,0 +1,23 @@
+.me-page{min-height:100vh;box-sizing:border-box;padding-bottom:calc(94px + env(safe-area-inset-bottom));background:#f6f7f9;color:#252d38;font-size:16px}
+.me-hero{box-sizing:border-box;min-height:176px;padding:42px 20px 30px;background:#e8f4ff}
+.me-hero-line{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.me-name{flex:1;min-width:0;font-size:25px;font-weight:600;line-height:1.35;word-break:break-all}
+.me-info-link{display:flex;align-items:center;min-height:44px;color:#617387;font-size:14px;white-space:nowrap}
+.me-info-link text{margin-left:6px;font-size:23px;line-height:1}
+.me-hero-sub{margin-top:10px;color:#667a8f;font-size:14px;line-height:1.4;word-break:break-all}
+.me-content{padding:0 16px 20px;margin-top:-20px;position:relative}
+.me-card{overflow:hidden;margin-bottom:16px;border:1px solid #f0f2f5;border-radius:20px;background:#fff;box-shadow:0 5px 18px rgba(35,56,83,.035)}
+.me-row,.me-action{box-sizing:border-box;display:flex;align-items:center;width:100%;min-height:65px;padding:11px 16px;border-bottom:1px solid #f2f4f6;font-size:16px;line-height:1.4}
+.me-row:last-child,.me-action:last-child{border-bottom:0}
+.me-symbol{display:flex;align-items:center;justify-content:center;flex:none;width:35px;height:35px;margin-right:13px;border-radius:11px;color:#fff;font-size:15px;font-weight:600}
+.me-symbol.blue{background:#62b9f6}.me-symbol.mint{background:#66cdb8}.me-symbol.peach{background:#f4aa85}.me-symbol.coral{background:#ed9c8d}
+.me-row-name{flex:none;color:#27313d}
+.me-row-value{flex:1;min-width:0;margin-left:12px;color:#697688;text-align:right;word-break:break-all;font-size:14px}
+.me-action{border:0;border-radius:0;background:#fff;color:#27313d;text-align:left}
+.me-action::after{border:0}
+.me-action:active{background:#f5faff}
+.me-action>text:nth-child(2){flex:1;min-width:0;white-space:nowrap;text-align:left}
+.me-chevron{margin-left:8px;color:#9aa5b1;font-size:23px}
+.me-error{margin:20px 0;padding:15px;border-radius:12px;background:#fff0ed;color:#a53d32;line-height:1.5}
+.me-retry{margin:16px 0 0;background:#fff;color:#217bd2}
+@media (max-width:350px){.me-action{padding:10px 12px;font-size:15px}.me-symbol{width:32px;height:32px;margin-right:9px}}

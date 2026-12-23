@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>英语作业批改</title>
+<link rel="stylesheet" href="/grading/accounts.css"><link rel="stylesheet" href="/grading/workspace.css"><link rel="stylesheet" href="/grading/teacher-shell.css"><link rel="stylesheet" href="/grading/timed-homework.css?v=20261212-client-rotation-01"></head>
+<body data-homework-subject="english" class="workspace-body"><header class="top"></header><div class="app-shell"><main class="app-main">
+<h1 class="english-sr">英语作业批改</h1>
+<section id="timed-gate" class="panel" hidden><h2>无法打开</h2><p id="timed-error"></p><a href="/grading/account.html">前往登录</a></section>
+<div id="timed-workspace" hidden>
+<section class="english-upload" aria-labelledby="upload-heading">
+  <div class="english-heading">
+    <h2 id="upload-heading">新建批改</h2>
+    <details class="english-help"><summary>文件要求</summary>
+      <p>作业按扫描顺序上传，无需底稿。评分标准须含答案和各大题分值。图片按文件名排序，文档须可提取文字，图片和文档不能混选。</p>
+      <p>听力按教师答案批改。写作和按空数推算的题分须核对。</p>
+    </details>
+  </div>
+  <div class="timed-controls">
+    <label>班级<select id="timed-class"></select></label>
+    <label>作业<span class="english-file"><input id="timed-files" aria-label="作业" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" multiple required><span id="work-name">图片或 PDF</span></span></label>
+    <label>评分标准<span class="english-file"><input id="timed-references" aria-label="评分标准" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,.docx,image/jpeg,image/png,image/webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple required><span id="key-name">图片、PDF 或 DOCX</span></span></label>
+    <button id="timed-upload" type="button" class="primary" disabled>上传并批改</button>
+  </div>
+  <div id="timed-precheck" role="alert" class="timed-alert" hidden></div>
+  <div id="timed-progress" role="status" aria-live="polite"></div>
+</section>
+<section class="timed-search" aria-labelledby="records-heading">
+  <div class="english-heading">
+    <h2 id="records-heading">批改记录 <span id="record-count"></span></h2>
+    <button id="timed-delete-selected" type="button" class="danger" hidden disabled>删除</button>
+    <button id="filter-toggle" type="button" aria-controls="timed-search-form" aria-expanded="false">
+      <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6h5m4 0h7M2 14h9m4 0h3"/><circle cx="9" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
+      <span id="filter-label">筛选</span>
+    </button>
+  </div>
+  <form id="timed-search-form" class="timed-search-form" hidden>
+    <label>批次编号<input id="timed-search-batch" autocomplete="off" spellcheck="false" placeholder="完整编号"></label>
+    <label>日期<input id="timed-search-date" type="date"></label>
+    <label>作业标题<input id="timed-search-title"></label>
+    <label>姓名<input id="timed-search-student"></label>
+    <label>学号<input id="timed-search-number"></label>
+    <div class="timed-search-actions"><button type="submit" class="primary">查询</button><button type="button" id="filter-clear">重置</button></div>
+  </form>
+  <div id="timed-batches" class="timed-batches"></div>
+  <nav class="timed-search-pages" id="record-pages" aria-label="记录翻页" hidden>
+    <button id="timed-search-prev" type="button" class="secondary">上一页</button>
+    <span id="timed-search-page-label"></span>
+    <button id="timed-search-next" type="button" class="secondary">下一页</button>
+    <label class="timed-page-jump"><input id="timed-search-page-input" type="number" min="1" step="1" inputmode="numeric" aria-label="查询结果页号"></label>
+    <button id="timed-search-jump" type="button" class="secondary">跳转</button>
+  </nav>
+</section>
+<section id="timed-detail" class="panel" hidden><div class="section-head"><h2 id="timed-detail-title">作业详情</h2><span id="timed-detail-status" class="timed-status"></span><button id="timed-detail-close" type="button" class="secondary">返回列表</button></div>
+<div id="timed-detail-body"></div></section>
+</div></main></div>
+<div id="timed-toast" role="status" aria-live="polite"></div>
+<div id="timed-overlay" class="timed-overlay" data-ui-busy hidden aria-live="polite" aria-busy="true"><div class="timed-overlay-card"><div class="timed-spinner"></div><strong id="timed-overlay-title">正在处理</strong><p id="timed-overlay-text"></p></div></div>
+<dialog id="timed-multi-dialog" aria-labelledby="timed-multi-title">
+<h2 id="timed-multi-title"></h2><p id="timed-multi-note"></p>
+<button type="button" id="timed-multi-all" class="secondary" hidden>全选</button>
+<div id="timed-multi-list"></div>
+<div class="timed-manual-buttons"><span role="alert" id="timed-multi-status"></span>
+<button type="button" class="secondary" id="timed-multi-cancel">取消</button>
+<button type="button" class="secondary" id="timed-multi-submit" disabled>提交所选</button></div></dialog>
+<dialog id="timed-manual-dialog" aria-labelledby="timed-manual-title">
+<form id="timed-manual-form">
+  <h2 id="timed-manual-title">人工审定</h2>
+  <div id="timed-manual-result"></div>
+  <button type="button" class="secondary" id="timed-manual-use" hidden>采用建议分</button>
+  <label class="timed-omission" hidden><input type="checkbox" id="timed-manual-omission"> 确认未交作文，计 0 分，免旁批和定位</label>
+  <label for="timed-manual-text">审定依据</label>
+  <textarea id="timed-manual-text" maxlength="2000" rows="3" required></textarea>
+  <label for="timed-manual-score">审定得分 <span id="timed-manual-max"></span></label>
+  <input type="number" id="timed-manual-score" inputmode="decimal" min="0" step="0.01" required>
+  <p id="timed-manual-status" role="alert"></p>
+  <div class="timed-manual-buttons"><button class="secondary" id="timed-manual-cancel" type="button">取消</button>
+  <button class="secondary" id="timed-manual-submit" type="submit">提交</button></div>
+</form>
+</dialog>
+<dialog id="timed-image-dialog" class="timed-image-dialog" aria-label="作业图片查看"><div class="timed-image-tools"><div class="timed-view-actions"><div role="group" aria-label="切换照片"><button type="button" id="timed-image-prev" class="secondary" aria-label="上一页" title="上一页">‹</button><button type="button" id="timed-image-next" class="secondary" aria-label="下一页" title="下一页">›</button></div><div role="group" aria-label="缩放图片"><button type="button" id="timed-image-zoom-out" class="secondary" aria-label="缩小" title="缩小">−</button><span id="timed-image-zoom-label" role="status">—</span><button type="button" id="timed-image-zoom-in" class="secondary" aria-label="放大" title="放大">＋</button><button type="button" id="timed-image-fit" class="secondary">适应</button></div><button id="english-tools-toggle" type="button" aria-controls="english-image-tools" aria-expanded="false">工具</button>
+<div id="english-image-tools"><div role="group" aria-label="调整照片方向"><button type="button" id="timed-image-left" class="secondary">左转</button><button type="button" id="timed-image-half" class="secondary">180°</button><button type="button" id="timed-image-right" class="secondary">右转</button><button type="button" id="timed-image-reset" class="secondary">复位</button></div><div id="timed-placement-tools"></div></div></div><button type="button" id="timed-image-close" class="secondary">关闭</button></div><div class="timed-position"><div id="timed-manual-bar" hidden>
+<strong id="timed-manual-current" role="status"></strong>
+<select id="timed-manual-order" aria-label="审核顺序"><option value="student">按学生</option><option value="question">按题目</option></select>
+<button type="button" class="secondary" id="timed-manual-sheet" hidden>同页审定</button>
+<button type="button" class="secondary" id="timed-manual-bulk" hidden>核对未交作文</button>
+<button type="button" class="secondary" id="timed-manual-open">审定</button>
+<button type="button" class="secondary" id="timed-manual-next">下一题</button>
+</div><p id="timed-image-page" class="timed-image-page" role="status" aria-live="polite"></p><div id="timed-image-jumper" hidden><select id="timed-jump-unit" aria-label="跳转单位"><option value="page">页码</option><option value="sheet">张号</option></select><input type="number" min="1" step="1" inputmode="numeric" id="timed-jump-number" aria-label="跳转编号"><button type="button" id="timed-jump-go" class="secondary">跳转</button></div></div><p id="timed-image-direction" class="timed-tip" role="status" aria-live="polite"></p><p id="timed-image-hint" hidden>点选错处，再保存核对。</p><div class="timed-image-stage"><div class="timed-image-reader"><button type="button" id="timed-edge-prev" class="timed-edge" aria-label="上一张" aria-keyshortcuts="ArrowLeft ArrowUp" disabled><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div tabindex="0" role="region" aria-label="作业照片，可滚动查看" id="timed-image-viewport" class="timed-image-viewport"><canvas id="timed-image-large" role="img" aria-label="作业原图" width="1" height="1"></canvas></div><button type="button" id="timed-edge-next" class="timed-edge" aria-label="下一张" aria-keyshortcuts="ArrowRight ArrowDown" disabled><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></dialog>
+
+<script src="/grading/teacher-shell.js" defer></script><script src="/grading/workspace-nav.js" defer></script><script src="/grading/teacher-class-order.js" defer></script><script src="/grading/timed-homework.js?v=20261213-server-pdf-01" defer></script></body></html>

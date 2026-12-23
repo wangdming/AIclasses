@@ -1,0 +1,97 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "questions",
+    "issues"
+  ],
+  "properties": {
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sequenceNo",
+          "questionIndex",
+          "questionNumber",
+          "studentAnswer",
+          "referenceAnswer",
+          "basis",
+          "maxScore",
+          "awardedScore",
+          "isComposition",
+          "marginalNotes",
+          "needsReview",
+          "offTopic"
+        ],
+        "properties": {
+          "sequenceNo": {
+            "type": "integer"
+          },
+          "questionIndex": {
+            "type": "integer"
+          },
+          "questionNumber": {
+            "type": "string"
+          },
+          "studentAnswer": {
+            "type": "string"
+          },
+          "referenceAnswer": {
+            "type": "string"
+          },
+          "basis": {
+            "type": "string"
+          },
+          "maxScore": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "awardedScore": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "isComposition": {
+            "type": "boolean"
+          },
+          "marginalNotes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "excerpt",
+                "comment"
+              ],
+              "properties": {
+                "excerpt": {
+                  "type": "string"
+                },
+                "comment": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "needsReview": {
+            "type": "boolean"
+          },
+          "offTopic": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

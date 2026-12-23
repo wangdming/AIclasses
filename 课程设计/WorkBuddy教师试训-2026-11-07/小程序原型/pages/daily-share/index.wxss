@@ -1,0 +1,4 @@
+@import "../../native.wxss";
+.daily-poster{display:block;width:100%;border:1px solid #e1e8ef;box-sizing:border-box;background:#fff}
+.daily-text{white-space:pre-wrap;font-size:15px;line-height:1.65;color:#334155;word-break:break-all}
+.daily-canvas{position:fixed;left:-9999px;top:0;pointer-events:none;opacity:0}

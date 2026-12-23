@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "布置作业",
+  "usingComponents": {
+    "loading-skeleton": "/components/skeleton/index"
+  }
+}

@@ -1,0 +1,26 @@
+<view class="me-page">
+  <view class="me-hero">
+    <loading-skeleton wx:if="{{loading}}" variant="home"/>
+    <view wx:else class="me-hero-line">
+      <view class="me-name">{{role==='teacher'?name:name+(relation||'家长')}}</view>
+      <view class="me-info-link" bindtap="openProfile" role="button">个人信息 <text>›</text></view>
+    </view>
+    <view wx:if="{{!loading}}" class="me-hero-sub">{{role==='teacher'?'教师账号':'已绑定学生'}} · {{school}}</view>
+  </view>
+  <view class="me-content">
+    <view wx:if="{{error}}" class="me-error">{{error}}<button class="me-retry" bindtap="load">重试</button></view>
+    <block wx:if="{{!loading&&!error}}">
+      <view class="me-card">
+        <view class="me-row"><view class="me-symbol blue">校</view><text class="me-row-name">学校</text><text class="me-row-value">{{school||'未提供'}}</text></view>
+        <view wx:if="{{role==='parent'}}" class="me-row"><view class="me-symbol mint">班</view><text class="me-row-name">班级</text><text class="me-row-value">{{classLabel||'未提供'}}</text></view>
+        <view wx:if="{{role==='parent'}}" class="me-row"><view class="me-symbol peach">亲</view><text class="me-row-name">亲属关系</text><text class="me-row-value">{{relation||'未填写'}}</text></view>
+        <view class="me-row"><view class="me-symbol peach">身</view><text class="me-row-name">当前身份</text><text class="me-row-value">{{role==='teacher'?'教师':'家长'}}</text></view>
+      </view>
+      <view class="me-card">
+        <button wx:if="{{role==='parent'}}" class="me-action" bindtap="rebind" disabled="{{busy}}"><view class="me-symbol mint">换</view><text>重新选择学生</text><text class="me-chevron">›</text></button>
+        <button class="me-action" bindtap="logout" disabled="{{busy}}"><view class="me-symbol coral">退</view><text>退出登录</text><text class="me-chevron">›</text></button>
+      </view>
+    </block>
+  </view>
+</view>
+<bottom-nav wx:if="{{role}}" role="{{role}}" current="me"/>

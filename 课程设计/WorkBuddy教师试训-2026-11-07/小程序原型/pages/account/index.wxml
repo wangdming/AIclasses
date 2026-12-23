@@ -1,0 +1,28 @@
+<view class="native-page">
+  <view class="native-card"><view class="native-title">教师登录</view><view class="native-help">登录后进入作业发布与收件页面。</view></view>
+  <loading-skeleton wx:if="{{stage==='loading'}}" variant="form"/>
+  <view wx:if="{{stage==='login'}}" class="native-card">
+    <view class="native-label">手机号<text class="required-star">*</text></view><input class="native-input {{invalid.phone?'required-invalid':''}} {{invalid.phone&&invalidFlash?'required-flash':''}}" type="number" maxlength="11" value="{{phone}}" data-field="phone" bindinput="input" placeholder="请输入手机号"/>
+    <view class="native-label">密码<text class="required-star">*</text></view><input class="native-input {{invalid.password?'required-invalid':''}} {{invalid.password&&invalidFlash?'required-flash':''}}" password value="{{password}}" data-field="password" bindinput="input" placeholder="请输入密码"/>
+    <button class="native-primary" bindtap="login" loading="{{busy}}" disabled="{{busy}}">登录</button>
+  </view>
+  <view wx:if="{{stage==='password'}}" class="native-card">
+    <view class="native-subtitle">首次登录需修改临时密码</view>
+    <view class="native-label">当前密码<text class="required-star">*</text></view><input class="native-input {{invalid.oldPassword?'required-invalid':''}} {{invalid.oldPassword&&invalidFlash?'required-flash':''}}" password value="{{oldPassword}}" data-field="oldPassword" bindinput="input"/>
+    <view class="native-label">新密码<text class="required-star">*</text></view><input class="native-input {{invalid.newPassword?'required-invalid':''}} {{invalid.newPassword&&invalidFlash?'required-flash':''}}" password value="{{newPassword}}" data-field="newPassword" bindinput="input"/>
+    <view class="native-help">6—16 位，含数字、大写字母、小写字母和特殊符号。</view>
+    <button class="native-primary" bindtap="changePassword" loading="{{busy}}" disabled="{{busy}}">修改并重新登录</button>
+  </view>
+  <view wx:if="{{stage==='roles'}}" class="native-card">
+    <view class="native-subtitle">选择任教学校</view>
+    <view wx:for="{{roles}}" wx:key="membership_id" class="native-role">
+      <view class="native-role-label">{{item.label}}</view>
+      <view wx:if="{{item.organization}}" class="native-role-org">{{item.organization}}</view>
+      <button class="native-secondary native-role-button" data-index="{{index}}" bindtap="chooseRole" disabled="{{busy}}">选择此身份</button>
+    </view>
+    <button class="native-secondary" bindtap="logout" disabled="{{busy}}">退出登录</button>
+  </view>
+  <view wx:if="{{stage==='error'}}" class="native-card"><button class="native-secondary" bindtap="restore">重试</button></view>
+  <button wx:if="{{stage==='login'||stage==='password'||stage==='error'}}" class="native-secondary" bindtap="logout" disabled="{{busy}}">更换身份</button>
+  <view wx:if="{{error}}" class="native-error" role="alert">{{error}}</view>
+</view>

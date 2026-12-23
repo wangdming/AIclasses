@@ -1,0 +1,54 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "overallComment": {"type": "string"},
+    "ocrLines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {"type": "string"},
+          "anchor": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "x": {"type": "number"}, "y": {"type": "number"},
+              "w": {"type": "number"}, "h": {"type": "number"}
+            },
+            "required": ["x","y","w","h"]
+          },
+          "confidence": {"type": "number"}
+        },
+        "required": ["text","anchor","confidence"]
+      }
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "anchor": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "x": {"type": "number"}, "y": {"type": "number"},
+              "w": {"type": "number"}, "h": {"type": "number"}
+            },
+            "required": ["x","y","w","h"]
+          },
+          "note": {"type": "string"},
+          "quote": {"type": "string"},
+          "suggestion": {"type": "string"},
+          "category": {"type": "string"},
+          "severity": {"type": "string"},
+          "confidence": {"type": "number"}
+        },
+        "required": ["anchor","note","quote","suggestion","category","severity","confidence"]
+      }
+    }
+  },
+  "required": ["overallComment","ocrLines","annotations"]
+}

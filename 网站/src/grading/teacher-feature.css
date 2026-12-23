@@ -1,0 +1,5 @@
+.teacher-class-picker{display:flex;align-items:center;gap:.45rem;margin-left:auto;font-size:.85rem;font-weight:650;white-space:nowrap}
+#login{display:none!important}
+.teacher-class-picker select{max-width:min(40vw,280px);min-height:36px;padding:.4rem .7rem;border:1px solid rgba(33,125,145,.25);border-radius:12px;background:rgba(255,255,255,.65);color:inherit;font:inherit;cursor:pointer}
+.teacher-class-picker select:hover,.teacher-class-picker select:focus-visible{border-color:#168b95;box-shadow:0 0 0 3px rgba(22,139,149,.14)}
+@media(max-width:700px){.teacher-class-picker{font-size:.75rem}.teacher-class-picker select{max-width:37vw}}

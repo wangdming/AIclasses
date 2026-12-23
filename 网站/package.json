@@ -1,0 +1,13 @@
+{
+  "name": "aiclasses-public-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "chart.js": "^4.5.1",
+    "marked": "^15.0.12",
+    "pdfjs-dist": "5.6.205"
+  }
+}

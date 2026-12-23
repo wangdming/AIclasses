@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教师工作流原型 · 纸面练习 → 学情 → 下一课（模拟数据）</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --panel:#ffffff; --ink:#1f2328; --sub:#5b6570; --line:#e3e6ea;
+    --blue:#1f6feb; --blue-bg:#eaf2ff; --red:#c0392b; --red-bg:#fdecea;
+    --orange:#b26a00; --orange-bg:#fff4e0; --green:#1a7f45; --green-bg:#e8f6ee;
+    --gray:#6b7280; --gray-bg:#eef0f2;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  header{background:var(--panel); border-bottom:1px solid var(--line); padding:18px 24px 14px}
+  header h1{margin:0 0 6px; font-size:19px; letter-spacing:.2px}
+  header .sub{color:var(--sub); font-size:13px}
+  #meta{margin-top:8px; font-size:12px}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px 60px}
+  nav#nav{display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 18px}
+  nav#nav button{
+    border:1px solid var(--line); background:var(--panel); color:var(--sub);
+    padding:7px 12px; border-radius:999px; font-size:13px; cursor:pointer;
+  }
+  nav#nav button:hover{border-color:#c9cfd6; color:var(--ink)}
+  nav#nav button.on{background:var(--blue); border-color:var(--blue); color:#fff; font-weight:600}
+  .step{display:none}
+  .step.active{display:block}
+  .lead{background:var(--blue-bg); border-left:3px solid var(--blue); padding:10px 14px; border-radius:6px; margin:0 0 16px; font-size:14px}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:0 0 16px}
+  .card-h{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+  .card-h h3{margin:0; font-size:15px}
+  .hint{color:var(--sub); font-size:12px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px}
+  table.grid{width:100%; border-collapse:collapse; font-size:13.5px}
+  table.grid th,table.grid td{border-bottom:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top}
+  table.grid th{background:#fafbfc; color:var(--sub); font-weight:600; font-size:12.5px; white-space:nowrap}
+  table.grid.compact th,table.grid.compact td{padding:6px 8px; font-size:13px}
+  tr.row-u{background:#fbfbfc}
+  table.kv{width:100%; border-collapse:collapse; font-size:13.5px}
+  table.kv th{width:110px; text-align:left; color:var(--sub); font-weight:600; padding:6px 8px 6px 0; vertical-align:top; border-bottom:1px dashed var(--line)}
+  table.kv td{padding:6px 0; border-bottom:1px dashed var(--line)}
+  table.kv tr.probe td{background:var(--green-bg)}
+  .badge{display:inline-block; padding:1px 7px; border-radius:999px; font-size:11.5px; font-weight:600}
+  .b-red{background:var(--red-bg); color:var(--red)}
+  .b-orange{background:var(--orange-bg); color:var(--orange)}
+  .b-blue{background:var(--blue-bg); color:var(--blue)}
+  .b-gray{background:var(--gray-bg); color:var(--gray)}
+  .b-warn{background:var(--red-bg); color:var(--red)}
+  .conf{font-size:11.5px; padding:1px 6px; border-radius:4px}
+  .conf-h{background:var(--green-bg); color:var(--green)}
+  .conf-m{background:var(--orange-bg); color:var(--orange)}
+  .conf-l{background:var(--gray-bg); color:var(--gray)}
+  .warn{color:var(--red)}
+  .good{color:var(--green)}
+  .toolbar{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:0 0 12px}
+  select,input[type=text],input[type=number],textarea{
+    font:inherit; font-size:13.5px; padding:6px 8px; border:1px solid var(--line);
+    border-radius:6px; background:#fff; color:var(--ink)
+  }
+  textarea{width:100%; resize:vertical}
+  .btn{border:1px solid var(--blue); background:var(--blue); color:#fff; padding:7px 13px; border-radius:6px; cursor:pointer; font-size:13px}
+  .btn.ghost{background:#fff; color:var(--blue)}
+  .btn.danger{background:#fff; color:var(--red); border-color:#e8b4ae}
+  .conf-row{border-top:1px solid var(--line); padding:10px 0}
+  .conf-row:first-of-type{border-top:none}
+  .conf-main{font-size:13.5px}
+  .conf-raw{color:var(--sub); font-size:13px; margin:3px 0 6px}
+  .conf-ctl{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+  .radio{font-size:13px; color:var(--ink); display:inline-flex; align-items:center; gap:4px; cursor:pointer}
+  .note-in{flex:1; min-width:220px}
+  .note{background:#fffdf5; border:1px solid #f0e2b6; border-radius:8px; padding:10px 14px; font-size:13.5px; color:#5b4b12}
+  .result{margin-top:10px; font-size:14px}
+  details{margin-top:8px}
+  summary{cursor:pointer; color:var(--blue); font-size:13px}
+  .plan .card-h{align-items:center}
+  footer{max-width:1120px; margin:0 auto; padding:0 24px 50px; color:var(--sub); font-size:12.5px}
+  footer b{color:var(--ink)}
+  @media print{
+    body{background:#fff}
+    nav#nav,.btn,.toolbar select{display:none !important}
+    .step{display:block !important}
+    .card{break-inside:avoid; border-color:#ccc}
+    header{border-bottom:1px solid #999}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="padding-bottom:0">
+    <h1>教师工作流原型：纸面练习 → 错误标签 → 学情 → 下一课 → 新题</h1>
+    <div class="sub">小学语文 · 课堂纸面练习（课内完成，不带回家）· 离线运行，不联网、不调用任何模型</div>
+    <div id="meta"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav id="nav"></nav>
+
+  <section id="step1" class="step active"></section>
+  <section id="step2" class="step"></section>
+  <section id="step3" class="step"></section>
+  <section id="step4" class="step"></section>
+  <section id="step5" class="step"></section>
+  <section id="step6" class="step"></section>
+</div>
+
+<footer>
+  <p><b>边界（请先读）：</b>①本页全部数据为<b>自行编造</b>，不含任何真实学生姓名、笔迹、成绩或家长信息；<br>
+  ②“AI 建议”由固定规则表生成，用于演示<b>交互与留痕</b>，不代表任何模型的真实输出质量；<br>
+  ③AI 只提供候选，<b>教师逐条确认并承担最终评价</b>。未经确认的条目不得直接进课堂；<br>
+  ④正式使用前须取得学校对工具、数据流向与留存方式的批准。</p>
+  <p>文件：<span class="mono">原型/index.html</span> · 双击即可打开，无需安装。处置记录保存在本机浏览器（localStorage），可用“导出”带走。</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

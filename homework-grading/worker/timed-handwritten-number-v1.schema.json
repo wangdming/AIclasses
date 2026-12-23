@@ -1,0 +1,16 @@
+{
+  "type":"object","additionalProperties":false,
+  "required":["layout","fillAreaVisible","labelVisible","studentNumber","box","evidence","uncertainty"],
+  "properties":{
+    "layout":{"enum":["filled","handwritten","uncertain"]},
+    "fillAreaVisible":{"type":"boolean"},
+    "labelVisible":{"type":"boolean"},
+    "studentNumber":{"type":"string"},
+    "box":{"type":"object","additionalProperties":false,"required":["x","y","w","h"],
+      "properties":{"x":{"type":"number","minimum":0,"maximum":1},
+        "y":{"type":"number","minimum":0,"maximum":1},
+        "w":{"type":"number","minimum":0,"maximum":1},
+        "h":{"type":"number","minimum":0,"maximum":1}}},
+    "evidence":{"type":"string"},"uncertainty":{"type":"string"}
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "绑定学生",
+  "usingComponents": {
+    "loading-skeleton": "/components/skeleton/index"
+  }
+}

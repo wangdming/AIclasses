@@ -1,0 +1,27 @@
+{
+  "type":"object",
+  "additionalProperties":false,
+  "required":["region1","region2","overall"],
+  "properties":{
+    "region1":{"type":"object","additionalProperties":false,
+      "required":["handwritten","filled","selectedNumber","selectedSource","evidence","uncertainty"],
+      "properties":{
+        "handwritten":{"type":"string"},"filled":{"type":"string"},
+        "selectedNumber":{"type":"string"},
+        "selectedSource":{"enum":["填涂","手写","无"]},
+        "evidence":{"type":"string"},"uncertainty":{"type":"string"}
+      }},
+    "region2":{"type":"object","additionalProperties":false,
+      "required":["studentNumber","class","evidence","uncertainty"],
+      "properties":{
+        "studentNumber":{"type":"string"},"class":{"type":"string"},
+        "evidence":{"type":"string"},"uncertainty":{"type":"string"}
+      }},
+    "overall":{"type":"object","additionalProperties":false,
+      "required":["studentNumber","needsTeacherReview","reason"],
+      "properties":{
+        "studentNumber":{"type":"string"},
+        "needsTeacherReview":{"type":"boolean"},"reason":{"type":"string"}
+      }}
+  }
+}

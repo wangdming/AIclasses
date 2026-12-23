@@ -1,0 +1,9 @@
+{
+  "type":"object","additionalProperties":false,
+  "required":["studentNumber","labelVisible","uncertainty"],
+  "properties":{
+    "studentNumber":{"type":"string"},
+    "labelVisible":{"type":"boolean"},
+    "uncertainty":{"type":"string"}
+  }
+}

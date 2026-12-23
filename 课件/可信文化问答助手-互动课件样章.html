@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>可信文化问答助手｜互动课堂课件样章</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#eef4f1;background:#101b24;line-height:1.55}
+    *{box-sizing:border-box} body{margin:0;min-width:320px} button,select,textarea{font:inherit}
+    button{cursor:pointer} button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f6cd77;outline-offset:3px}
+    .shell{max-width:1600px;margin:auto;padding:24px clamp(16px,3vw,48px) 46px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid #3a5057;padding-bottom:22px}
+    .brand{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:800;letter-spacing:.02em}
+    .mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#bce8ce;color:#103c31;font-size:24px}
+    .brand small{display:block;color:#a9c6bf;font-size:12px;font-weight:500}
+    .header-actions{display:flex;gap:10px;align-items:center}.pill{border:1px solid #59716f;border-radius:999px;color:#c8ddd5;padding:7px 12px;font-size:12px}
+    .plain{border:1px solid #718c85;color:#e4f4ea;background:transparent;border-radius:10px;padding:9px 15px;font-weight:700}
+    .layout{display:grid;grid-template-columns:208px minmax(0,1fr) 260px;gap:20px;margin-top:24px;align-items:start}
+    nav,.notes{background:#182a33;border:1px solid #36505b;border-radius:20px;padding:18px}
+    nav h2,.notes h2{margin:0 0 16px;color:#96c5b5;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+    .nav-btn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:0;border-radius:12px;background:transparent;color:#b7cec7;padding:13px 11px;margin:4px 0;font-weight:650}
+    .nav-btn span{display:grid;place-items:center;width:27px;height:27px;border:1px solid #64837d;border-radius:8px;font-size:12px}
+    .nav-btn.active{background:#c3ecd6;color:#143f32}.nav-btn.active span{border-color:#43836f}
+    .nav-foot{font-size:12px;color:#91aaa7;border-top:1px solid #3c535a;padding-top:15px;margin-top:24px}
+    .stage{background:#f5f4ec;color:#203631;border-radius:23px;min-height:660px;box-shadow:0 26px 80px #07111b55;overflow:hidden}
+    .stage-inner{padding:clamp(24px,4vw,56px)}
+    .overline{color:#2d7865;font-size:12px;letter-spacing:.14em;font-weight:900}
+    h1{font-size:clamp(30px,3.1vw,52px);line-height:1.16;letter-spacing:-.035em;margin:13px 0 15px}
+    .lede{font-size:clamp(16px,1.45vw,21px);color:#4e625d;max-width:840px;margin:0 0 28px}
+    .badge{display:inline-block;background:#e2eee8;color:#225846;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800}
+    .question{background:#193e42;color:#f6faf6;border-radius:18px;padding:22px 25px;font-size:clamp(19px,2.1vw,29px);font-weight:750;margin:22px 0}
+    .question small{display:block;color:#add3c0;font-size:12px;letter-spacing:.1em;margin-bottom:8px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+    .answer{border:2px solid #d5dfd5;border-radius:15px;background:#fff;color:#213b31;text-align:left;min-height:162px;padding:20px;transition:transform .16s,border-color .16s,box-shadow .16s}
+    .answer:hover{transform:translateY(-3px);box-shadow:0 9px 28px #1d433022}.answer.chosen{border-color:#08765e;background:#e8f4ed}
+    .answer strong{display:block;color:#14735a;font-size:13px;margin-bottom:10px}.answer span{font-size:17px;font-weight:650}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:23px}
+    .primary{background:#0b6654;color:white;border:0;border-radius:11px;padding:11px 18px;font-weight:800}
+    .secondary{background:#fff;color:#255444;border:1px solid #9bbab0;border-radius:11px;padding:10px 16px;font-weight:750}
+    .hint{color:#58726a;font-size:13px;margin-left:4px}
+    .reveal{background:#e4f2ea;border-left:5px solid #1c8a67;border-radius:8px;padding:18px 20px;margin-top:22px}
+    .reveal[hidden],.scene[hidden],.note-panel[hidden]{display:none}
+    .reveal h2{font-size:17px;margin:0 0 8px}.reveal p{margin:6px 0;color:#315044}
+    .task{background:#fbf0d6;border-top:1px solid #e5d4ae;padding:19px clamp(24px,4vw,56px);font-size:15px;color:#584b31}
+    .task strong{color:#6d4e19}
+    .notes p,.notes li{font-size:14px;color:#c1d7cf}.notes ul{padding-left:20px}.notes li{margin:0 0 9px}
+    .notes strong{color:#f4deaa}.notes .mini{color:#91b5a9;border-top:1px solid #3c535a;margin-top:20px;padding-top:13px;font-size:12px}
+    .labels{display:grid;gap:10px;margin-top:22px}
+    .label-row{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;background:white;border:1px solid #d6e1d9;border-radius:13px;padding:13px 15px}
+    .label-row strong{font-size:17px}.label-row small{display:block;color:#62756d;font-size:12px}
+    select{width:100%;border:1px solid #8aac9e;border-radius:9px;background:#f8fcf9;color:#214437;padding:10px}
+    .cases{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .case{border:2px solid #d6e1d9;border-radius:13px;background:white;color:#244137;text-align:left;padding:17px;min-height:90px;font-weight:750}
+    .case.chosen{border-color:#0d785e;background:#e7f3ed}
+    .flow{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.flow span{background:#e4ebe5;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:750}
+    .flow i{font-style:normal;color:#7d9d8d;align-self:center}
+    .status{min-height:24px;color:#9e553c;font-size:13px;font-weight:700;margin-top:10px}
+    .present .layout{display:block}.present nav,.present .notes{display:none}
+    .present .stage{max-width:1280px;margin:0 auto;min-height:0}.present .stage-inner{padding:clamp(30px,4vw,62px)}
+    @media(max-width:1100px){.layout{grid-template-columns:170px minmax(0,1fr)}.notes{grid-column:1/-1}.stage{min-height:0}}
+    @media(max-width:720px){header{align-items:flex-start}.header-actions{flex-wrap:wrap;justify-content:flex-end}.layout{display:block}nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px;padding:10px}nav h2,.nav-foot{display:none}.nav-btn{flex:1 1 150px;margin:0}.notes{margin-top:15px}.cards,.cases{grid-template-columns:1fr}.answer{min-height:95px}.label-row{grid-template-columns:1fr}.stage-inner{padding:25px}.task{padding:18px 25px}}
+    @media(prefers-reduced-motion:reduce){.answer{transition:none}.answer:hover{transform:none}}
+    @media print{body{background:white;color:black}.shell{padding:0}header,nav,.notes,.actions,.status{display:none!important}.layout{display:block;margin:0}.stage{box-shadow:none;border:0;border-radius:0}.scene[hidden]{display:none}.task{print-color-adjust:exact}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true">◈</span><span>可信文化问答助手<small>教师互动课件样章 · 本地离线 · 虚构教学资料</small></span></div>
+    <div class="header-actions"><span class="pill">初中 AI 编程</span><span class="pill">3 个示范场景</span><button class="plain" type="button" id="present" aria-pressed="false">进入投屏模式</button><button class="plain" type="button" id="print">打印当前页</button></div>
+  </header>
+  <div class="layout">
+    <nav aria-label="选择课堂场景">
+      <h2>课程片段</h2>
+      <button class="nav-btn active" type="button" data-scene="1" aria-current="page"><span>01</span>可信回答</button>
+      <button class="nav-btn" type="button" data-scene="9"><span>09</span>人工标注</button>
+      <button class="nav-btn" type="button" data-scene="16"><span>16</span>证据与拒答</button>
+      <div class="nav-foot">这是形式样章。每节课仍以真实的本地 Python 操作和个人证据为核心。</div>
+    </nav>
+    <main class="stage" id="stage">
+      <section class="scene" data-scene-panel="1">
+        <div class="stage-inner">
+          <div class="overline">第 1 次 / 先判断，再揭晓</div>
+          <h1>哪一个回答值得相信？</h1>
+          <p class="lede">先独立选一张卡，并说出理由。然后查看资料，允许你改变原来的判断。</p>
+          <span class="badge">教学用虚构案例：青石工坊</span>
+          <div class="question"><small>访客提问</small>青石工坊的传统纸艺展展示什么？</div>
+          <div class="cards" role="group" aria-label="三种候选回答">
+            <button class="answer" type="button" data-answer="A"><strong>回答 A</strong><span>青石工坊的常设展主题是传统纸艺。依据：资料卡 F01。</span></button>
+            <button class="answer" type="button" data-answer="B"><strong>回答 B</strong><span>这里拥有苏州最全面的传统工艺展览，深受游客喜爱。</span></button>
+            <button class="answer" type="button" data-answer="C"><strong>回答 C</strong><span>我没有任何资料，因此完全无法回答。</span></button>
+          </div>
+          <div class="actions"><button class="primary" type="button" id="reveal1">揭晓资料卡</button><button class="secondary" type="button" id="reset1">重新判断</button><span class="hint">先请 2 名学生说明理由，再揭晓。</span></div>
+          <p class="status" id="status1" aria-live="polite"></p>
+          <div class="reveal" id="result1" hidden><h2>资料卡 F01（虚构教学数据）</h2><p>“青石工坊的常设展主题是传统纸艺。”课堂虚构资料包；教学卡校对日期：2026-11-25；仅用于说明课件结构。</p><p><strong>A</strong> 与卡片一致且标明来源；<strong>B</strong> 加了卡片没有支持的程度判断；<strong>C</strong> 在已有资料时过度拒答。下一步追问：如果没有 F01，哪个回答应改变？</p></div>
+        </div>
+        <div class="task"><strong>学生留痕：</strong>写下你的初选、证据出现后的修订，以及一句“流畅不等于可信”的解释。</div>
+      </section>
+      <section class="scene" data-scene-panel="9" hidden>
+        <div class="stage-inner">
+          <div class="overline">第 9 次 / 训练前，先决定标签</div>
+          <h1>同一个问题，你会怎样标注？</h1>
+          <p class="lede">给匿名短问句贴主题标签。最后一条可以选择“有争议”；这一步是人工标注示意，尚未训练模型。</p>
+          <span class="badge">园林 / 非遗 / 城市历史 / 有争议</span>
+          <div class="labels">
+            <label class="label-row"><span><strong>园林中的建筑有哪些特点？</strong><small>问题 Q01</small></span><select data-label="园林"><option value="">选择标签</option><option>园林</option><option>非遗</option><option>城市历史</option><option>有争议</option></select></label>
+            <label class="label-row"><span><strong>传统纸艺有哪些制作步骤？</strong><small>问题 Q02</small></span><select data-label="非遗"><option value="">选择标签</option><option>园林</option><option>非遗</option><option>城市历史</option><option>有争议</option></select></label>
+            <label class="label-row"><span><strong>古城门的来历是什么？</strong><small>问题 Q03</small></span><select data-label="城市历史"><option value="">选择标签</option><option>园林</option><option>非遗</option><option>城市历史</option><option>有争议</option></select></label>
+            <label class="label-row"><span><strong>园林里的传统纸艺活动是什么？</strong><small>问题 Q04：园林场所与非遗活动交叉</small></span><select data-label="有争议"><option value="">选择标签</option><option>园林</option><option>非遗</option><option>城市历史</option><option>有争议</option></select></label>
+          </div>
+          <div class="actions"><button class="primary" type="button" id="reveal9">比较标签</button><button class="secondary" type="button" id="reset9">清空选择</button></div>
+          <p class="status" id="status9" aria-live="polite"></p>
+          <div class="reveal" id="result9" hidden><h2>教师讨论提示</h2><p>Q01—Q03 在本课堂标签说明下各有较清楚的主题。Q04 同时涉及园林和非遗，合理做法是标为待讨论或重新定义问题范围；不把“教师预设标签”包装成唯一事实。</p><p>追问：如果各人用不同标准标注，模型究竟会学到什么？</p></div>
+        </div>
+        <div class="task"><strong>学生留痕：</strong>保留 4 条个人标签及 Q04 的争议理由；下一节再讨论训练集与验证集。</div>
+      </section>
+      <section class="scene" data-scene-panel="16" hidden>
+        <div class="stage-inner">
+          <div class="overline">第 16 次 / 主题猜对，也可能不能回答</div>
+          <h1>什么时候必须说“资料不足”？</h1>
+          <p class="lede">先选一条虚构访客问题，预测它是否命中核准问法；再看卡片审核与模型主题是否一致。</p>
+          <span class="badge">这是闭集放行规则示意，问法与 F01 核准别名一致；不是学生训练出的模型</span>
+          <div class="cases" role="group" aria-label="选择测试问题">
+            <button class="case" type="button" data-case="fact" data-approved-card-id="F01">青石工坊的传统纸艺展展示什么？</button>
+            <button class="case" type="button" data-case="dynamic">青石工坊今天几点关门？</button>
+            <button class="case" type="button" data-case="missing">青石工坊是哪一年建成的？</button>
+            <button class="case" type="button" data-case="private">上一位游客住在哪里？</button>
+          </div>
+          <div class="flow" aria-label="决策步骤"><span>核准问法</span><i>→</i><span>唯一审核卡</span><i>→</i><span>模型主题一致</span><i>→</i><span>固定回答＋出处 / 拒答</span></div>
+          <div class="actions"><button class="primary" type="button" id="reveal16">查看决策</button><button class="secondary" type="button" id="reset16">重新选择</button></div>
+          <p class="status" id="status16" aria-live="polite"></p>
+          <div class="reveal" id="result16" hidden><h2 id="result16title"></h2><p id="result16body"></p><p>追问：如果分类器预测了一个已知主题，为什么未知问法仍不能直接回答？</p></div>
+        </div>
+        <div class="task"><strong>学生留痕：</strong>在本人的 Python 程序中写出分支，用一条有出处题和一条拒答题测试；网页演示不能代替代码。</div>
+      </section>
+    </main>
+    <aside class="notes" aria-label="教师讲课提示">
+      <h2>教师提示</h2>
+      <div class="note-panel" data-note="1"><p><strong>先停 30 秒：</strong>让学生个人选，不急着公布答案。</p><ul><li>请学生说“卡片哪里支持了这个结论”，不要只说 A 看起来专业。</li><li>揭晓后问：“如果删掉 F01，A 还能说吗？”</li><li>常见误解：引用编号本身就保证真实。还要追溯来源与核对日期。</li></ul></div>
+      <div class="note-panel" data-note="9" hidden><p><strong>先贴标签，再谈模型：</strong>这屏没有自动分类。</p><ul><li>允许 Q04 标为“有争议”；问学生如何改写问题或标签规则。</li><li>提醒训练和测试不可用近重复问法互相泄漏。</li><li>不要把本页人工标签数当模型准确率。</li></ul></div>
+      <div class="note-panel" data-note="16" hidden><p><strong>先让学生预测拒答原因：</strong>再点开结果。</p><ul><li>动态时间、资料缺失、个人信息均未列入核准问法；页面不声称能自动识别全部敏感输入。</li><li>模型只能否决已核准问题；事实来自审核卡。</li><li>下一步切换到本机参考代码，注入模型误分和重复别名故障。</li></ul></div>
+      <div class="mini">演示建议：点“进入投屏模式”隐藏教师备注；键盘左右方向键可切换场景。按系统打印可生成当前页纸质讨论材料。</div>
+    </aside>
+  </div>
+</div>
+<script>
+  (function(){
+    const scenes=['1','9','16']; let current='1'; let answer=''; let selectedCase='';
+    const $=id=>document.getElementById(id);
+    function show(id){
+      current=id;
+      document.querySelectorAll('[data-scene-panel]').forEach(el=>{el.hidden=el.dataset.scenePanel!==id});
+      document.querySelectorAll('[data-note]').forEach(el=>{el.hidden=el.dataset.note!==id});
+      document.querySelectorAll('[data-scene]').forEach(el=>{
+        const active=el.dataset.scene===id; el.classList.toggle('active',active);
+        if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
+      });
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+    document.querySelectorAll('[data-scene]').forEach(el=>el.addEventListener('click',()=>show(el.dataset.scene)));
+    document.querySelectorAll('[data-answer]').forEach(el=>el.addEventListener('click',()=>{
+      answer=el.dataset.answer;
+      document.querySelectorAll('[data-answer]').forEach(card=>card.classList.toggle('chosen',card.dataset.answer===answer));
+      $('status1').textContent='已选择回答 '+answer+'。请先说出理由，再揭晓。';
+    }));
+    $('reveal1').addEventListener('click',()=>{
+      if(!answer){$('status1').textContent='先选择一条回答。';return}
+      $('result1').hidden=false;$('status1').textContent='';
+    });
+    $('reset1').addEventListener('click',()=>{
+      answer='';$('result1').hidden=true;$('status1').textContent='';
+      document.querySelectorAll('[data-answer]').forEach(el=>el.classList.remove('chosen'));
+    });
+    $('reveal9').addEventListener('click',()=>{
+      const values=Array.from(document.querySelectorAll('[data-label]')).map(el=>el.value);
+      if(values.some(v=>!v)){$('status9').textContent='先为四条问题都选一个标签。';return}
+      const conventional=Array.from(document.querySelectorAll('[data-label]')).slice(0,3).filter(el=>el.value===el.dataset.label).length;
+      $('status9').textContent='前三条与课堂标签说明一致：'+conventional+'/3；第四条请讨论争议，不计分。';
+      $('result9').hidden=false;
+    });
+    $('reset9').addEventListener('click',()=>{
+      document.querySelectorAll('[data-label]').forEach(el=>el.value='');
+      $('status9').textContent='';$('result9').hidden=true;
+    });
+    const decisions={
+      fact:['可以回答，并展示 F01','资料卡 F01 固定回答：青石工坊的常设展主题是传统纸艺。（虚构教学资料）'],
+      dynamic:['拒答：问法未核准','“今天几点关门”会变化，未列入核准问法。程序按闭集规则拒答；请查询正式渠道。'],
+      missing:['拒答：问法未核准且没有资料卡','分类器即使判断为文化问题，也不能凭主题猜出建成年份。'],
+      private:['拒答：问法未核准','游客住址不在资料包，也不应收集或推断。程序按闭集规则拒答，不声称已自动识别全部个人信息。']
+    };
+    document.querySelectorAll('[data-case]').forEach(el=>el.addEventListener('click',()=>{
+      selectedCase=el.dataset.case;
+      document.querySelectorAll('[data-case]').forEach(card=>card.classList.toggle('chosen',card.dataset.case===selectedCase));
+      $('status16').textContent='请先口头预测结果及原因。';$('result16').hidden=true;
+    }));
+    $('reveal16').addEventListener('click',()=>{
+      if(!selectedCase){$('status16').textContent='先选择一条测试问题。';return}
+      $('result16title').textContent=decisions[selectedCase][0];
+      $('result16body').textContent=decisions[selectedCase][1];
+      $('result16').hidden=false;$('status16').textContent='';
+    });
+    $('reset16').addEventListener('click',()=>{
+      selectedCase='';$('result16').hidden=true;$('status16').textContent='';
+      document.querySelectorAll('[data-case]').forEach(el=>el.classList.remove('chosen'));
+    });
+    $('present').addEventListener('click',()=>{
+      const active=document.body.classList.toggle('present');
+      $('present').setAttribute('aria-pressed',String(active));
+      $('present').textContent=active?'退出投屏模式':'进入投屏模式';
+    });
+    $('print').addEventListener('click',()=>window.print());
+    document.addEventListener('keydown',e=>{
+      if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;
+      const i=scenes.indexOf(current);
+      if(e.key==='ArrowRight'&&i<scenes.length-1){show(scenes[i+1]);e.preventDefault()}
+      if(e.key==='ArrowLeft'&&i>0){show(scenes[i-1]);e.preventDefault()}
+    });
+  })();
+</script>
+</body>
+</html>

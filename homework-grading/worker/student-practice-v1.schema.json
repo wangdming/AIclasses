@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["difficulty", "rationale", "items"],
+  "properties": {
+    "difficulty": {"type": "string", "enum": ["基础", "适中", "进阶"]},
+    "rationale": {"type": "string", "minLength": 1, "maxLength": 600},
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["question", "answer", "rubric", "sourceExcerpt", "focusClaimIndex"],
+        "properties": {
+          "question": {"type": "string", "minLength": 1, "maxLength": 600},
+          "answer": {"type": "string", "minLength": 1, "maxLength": 600},
+          "rubric": {"type": "string", "minLength": 1, "maxLength": 800},
+          "sourceExcerpt": {"type": "string", "minLength": 1, "maxLength": 300},
+          "focusClaimIndex": {"type": "integer", "minimum": 0}
+        }
+      }
+    }
+  }
+}

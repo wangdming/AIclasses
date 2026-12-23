@@ -1,0 +1,10 @@
+.skeleton{padding:16px;box-sizing:border-box}
+.skeleton-card{padding:20px;margin:0 0 14px;background:#fff;border:1px solid #eef1f4;border-radius:18px}
+.skeleton-bar{background:linear-gradient(90deg,#e8edf2 20%,#f5f7f9 50%,#e8edf2 80%);background-size:200% 100%;border-radius:8px;animation:skeleton-pulse 1.6s ease-in-out infinite}
+.skeleton-title{height:28px;width:44%;margin-bottom:20px}
+.skeleton-wide{height:16px;width:88%;margin-bottom:12px}
+.skeleton-medium{height:16px;width:62%;margin-bottom:12px}
+.skeleton-field{height:48px;width:100%;margin-bottom:18px}
+.skeleton-button{height:48px;width:68%;margin:24px auto 0}
+.skeleton-row{height:50px;width:100%;margin:12px 0}
+@keyframes skeleton-pulse{0%{background-position:100% 0}100%{background-position:-100% 0}}

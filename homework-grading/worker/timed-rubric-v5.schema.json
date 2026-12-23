@@ -1,0 +1,137 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "documents",
+    "issues"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer"
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sourceFile",
+          "paperTitle",
+          "totalScore",
+          "questions",
+          "unresolved",
+          "sections",
+          "adjustmentReason"
+        ],
+        "properties": {
+          "sourceFile": {
+            "type": "string"
+          },
+          "paperTitle": {
+            "type": "string"
+          },
+          "totalScore": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "number",
+                "answer",
+                "analysis",
+                "criteria",
+                "maxScore",
+                "isComposition",
+                "category",
+                "adjustedMaxScore"
+              ],
+              "properties": {
+                "number": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                },
+                "analysis": {
+                  "type": "string"
+                },
+                "criteria": {
+                  "type": "string"
+                },
+                "maxScore": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "isComposition": {
+                  "type": "boolean"
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "语言基础类",
+                    "阅读类",
+                    "表达类",
+                    "积累与拓展类"
+                  ]
+                },
+                "adjustedMaxScore": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "unresolved": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "number",
+                "totalScore",
+                "evidence"
+              ],
+              "properties": {
+                "number": {
+                  "type": "string"
+                },
+                "totalScore": {
+                  "type": "number"
+                },
+                "evidence": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "adjustmentReason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

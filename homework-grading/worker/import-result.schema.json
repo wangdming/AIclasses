@@ -1,0 +1,19 @@
+{
+  "type":"object",
+  "properties":{
+    "groups":{"type":"array","items":{"type":"object","properties":{
+      "title":{"type":"string"},
+      "pageIndices":{"type":"array","items":{"type":"integer"}},
+      "confidence":{"type":"number"},
+      "isEssay":{"type":"boolean"},
+      "studentName":{"type":"string"},
+      "studentNumber":{"type":"string"},
+      "completion":{"type":"string","enum":["complete","incomplete","uncertain"]},
+      "failureReason":{"type":"string"},
+      "reason":{"type":"string"},
+      "warning":{"type":"string"}
+    },"required":["title","pageIndices","confidence","isEssay","studentName","studentNumber","completion","failureReason","reason","warning"],"additionalProperties":false}}
+  },
+  "required":["groups"],
+  "additionalProperties":false
+}

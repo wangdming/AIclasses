@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "required": ["text", "uncertain"],
+  "additionalProperties": false,
+  "properties": {
+    "text": {"type": "string", "minLength": 8, "maxLength": 20000},
+    "uncertain": {"type": "boolean"}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type":"object","additionalProperties":false,
+  "required":["sequenceNo","paperTitle","printedPage","printedTotal","unreadable","missing","questions","qualityIssues"],
+  "properties":{
+    "sequenceNo":{"type":"integer"},"paperTitle":{"type":"string"},
+    "printedPage":{"type":["integer","null"]},"printedTotal":{"type":["integer","null"]},
+    "unreadable":{"type":"boolean"},"missing":{"type":"boolean"},
+    "questions":{"type":"array","items":{"type":"object","additionalProperties":false,
+      "required":["number","prompt","studentAnswer","visiblePoints","uncertainty"],
+      "properties":{"number":{"type":"string"},"prompt":{"type":"string"},
+        "studentAnswer":{"type":"string"},"visiblePoints":{"type":"string"},
+        "uncertainty":{"type":"string"}}}},
+    "qualityIssues":{"type":"array","items":{"type":"object","additionalProperties":false,
+      "required":["location","issue"],"properties":{"location":{"type":"string"},"issue":{"type":"string"}}}}
+  }
+}

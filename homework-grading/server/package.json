@@ -1,0 +1,27 @@
+{
+  "name": "eshuxiushi-grading",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "migrate": "node src/migrate-schema.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@prometheus-io/client": "^0.16.1",
+    "docx": "^9.6.1",
+    "exceljs": "^4.4.0",
+    "express": "^5.1.0",
+    "mammoth": "^1.13.0",
+    "multer": "^2.0.2",
+    "pdfjs-dist": "^4.10.38",
+    "pg": "^8.16.3",
+    "sharp": "^0.34.4"
+  },
+  "overrides": {
+    "uuid": "11.1.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.2"
+  }
+}

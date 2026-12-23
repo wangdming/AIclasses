@@ -1,0 +1,11 @@
+{
+  "type":"object",
+  "properties":{
+    "originalText":{"type":"string"},
+    "polishedText":{"type":"string"},
+    "changeNotes":{"type":"array","items":{"type":"string"}},
+    "uncertainties":{"type":"array","items":{"type":"string"}}
+  },
+  "required":["originalText","polishedText","changeNotes","uncertainties"],
+  "additionalProperties":false
+}

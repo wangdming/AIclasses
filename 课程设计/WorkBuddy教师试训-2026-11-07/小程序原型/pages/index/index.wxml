@@ -1,0 +1,12 @@
+<loading-skeleton wx:if="{{loading}}" variant="home"/>
+<view wx:else class="home">
+  <view class="hero">
+    <view class="eyebrow">课业时修</view>
+    <view class="title">请选择身份</view>
+    <view class="intro">选择一次，之后会直接进入你的工作页面。</view>
+  </view>
+  <view class="panel">
+    <button class="entry primary" bindtap="account">教师 <text>›</text></button>
+    <button class="entry" bindtap="parent">家长 <text>›</text></button>
+  </view>
+</view>

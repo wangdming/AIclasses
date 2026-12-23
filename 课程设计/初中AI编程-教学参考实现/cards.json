@@ -1,0 +1,41 @@
+[
+  {
+    "id": "F01",
+    "topic": "非遗",
+    "aliases": ["青石工坊的传统纸艺展展示什么？", "青石工坊的纸艺展展示什么？"],
+    "answer": "青石工坊的常设展主题是传统纸艺。（虚构教学资料）",
+    "source": {
+      "title": "课堂虚构资料卡 F01",
+      "reference": "本地 cards.json / F01",
+      "checked_on": "2026-11-25",
+      "usage_status": "仅课堂虚构资料"
+    },
+    "approved": true
+  },
+  {
+    "id": "G01",
+    "topic": "园林",
+    "aliases": ["雾桥园的园林设计主题是什么？", "雾桥园的设计主题是什么？"],
+    "answer": "雾桥园的设计主题是水与石的对照。（虚构教学资料）",
+    "source": {
+      "title": "课堂虚构资料卡 G01",
+      "reference": "本地 cards.json / G01",
+      "checked_on": "2026-11-25",
+      "usage_status": "仅课堂虚构资料"
+    },
+    "approved": true
+  },
+  {
+    "id": "H01",
+    "topic": "城市历史",
+    "aliases": ["澄门的城门展介绍什么？", "澄门城门展的主题是什么？"],
+    "answer": "澄门的城门展介绍一座虚构古城的城门结构。（虚构教学资料）",
+    "source": {
+      "title": "课堂虚构资料卡 H01",
+      "reference": "本地 cards.json / H01",
+      "checked_on": "2026-11-25",
+      "usage_status": "仅课堂虚构资料"
+    },
+    "approved": true
+  }
+]

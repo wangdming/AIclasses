@@ -1,0 +1,216 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "templateVersion",
+    "source",
+    "extraction",
+    "paper",
+    "sections",
+    "questions",
+    "openIssues"
+  ],
+  "properties": {
+    "templateVersion": {
+      "const": 1
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fileName",
+        "sha256",
+        "pageCount",
+        "kind"
+      ],
+      "properties": {
+        "fileName": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "pageCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kind": {
+          "type": "string"
+        }
+      }
+    },
+    "extraction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "environment",
+        "service",
+        "agentId",
+        "promptSha256",
+        "reviewStatus",
+        "reviewedAt"
+      ],
+      "properties": {
+        "environment": {
+          "type": "string"
+        },
+        "service": {
+          "type": "string"
+        },
+        "agentId": {
+          "type": "string"
+        },
+        "promptSha256": {
+          "type": "string"
+        },
+        "reviewStatus": {
+          "enum": [
+            "draft_ai_assisted",
+            "teacher_confirmed"
+          ]
+        },
+        "reviewedAt": {
+          "type": "string"
+        }
+      }
+    },
+    "paper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "totalScore",
+        "totalScoreOrigin"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "totalScore": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "totalScoreOrigin": {
+          "enum": [
+            "source_explicit",
+            "sum_of_questions_not_explicit",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "number",
+          "score",
+          "scoreOrigin"
+        ],
+        "properties": {
+          "number": {
+            "type": "string"
+          },
+          "score": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "scoreOrigin": {
+            "enum": [
+              "direct",
+              "sum_of_questions",
+              "unknown"
+            ]
+          }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "number",
+          "sourcePages",
+          "maxScore",
+          "scoreOrigin",
+          "answer",
+          "answerOrigin",
+          "scoringRule",
+          "detailStatus",
+          "notes"
+        ],
+        "properties": {
+          "number": {
+            "type": "string"
+          },
+          "sourcePages": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "maxScore": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "scoreOrigin": {
+            "enum": [
+              "direct",
+              "parent_rule",
+              "derived_from_section",
+              "unknown"
+            ]
+          },
+          "answer": {
+            "type": "string"
+          },
+          "answerOrigin": {
+            "enum": [
+              "source_answer",
+              "source_examples",
+              "source_diagram_and_passage",
+              "open_no_single_answer",
+              "teacher_supplied"
+            ]
+          },
+          "scoringRule": {
+            "type": "string"
+          },
+          "detailStatus": {
+            "enum": [
+              "explicit_subscore",
+              "question_score_only",
+              "missing"
+            ]
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "openIssues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

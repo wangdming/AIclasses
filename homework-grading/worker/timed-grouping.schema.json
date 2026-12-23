@@ -1,0 +1,13 @@
+{
+  "type":"object",
+  "properties":{"groups":{"type":"array","items":{
+    "type":"object","properties":{
+      "pageIndices":{"type":"array","items":{"type":"integer"}},
+      "confidence":{"type":"number"},
+      "studentName":{"type":"string"},
+      "studentNumber":{"type":"string"},
+      "reason":{"type":"string"},
+      "warning":{"type":"string"}
+    },"required":["pageIndices","confidence","studentName","studentNumber","reason","warning"],"additionalProperties":false}}},
+  "required":["groups"],"additionalProperties":false
+}

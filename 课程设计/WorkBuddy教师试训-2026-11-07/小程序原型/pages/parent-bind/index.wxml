@@ -1,0 +1,42 @@
+<loading-skeleton wx:if="{{initializing}}" variant="form"/>
+<view wx:else class="page">
+  <view class="card">
+    <view class="title">选择并绑定学生</view>
+    <view class="muted">选择学校和班级，再输入孩子的姓名、学号与班主任全名。只会显示精确匹配的孩子。</view>
+    <view wx:if="{{schoolOpen}}" class="school-backdrop" bindtap="closeSchools"/>
+    <view class="field school-field">
+      <text class="label">学校<text class="required-star">*</text></text>
+      <view class="school-control">
+        <input class="picker school-input {{invalid.schoolName?'required-invalid':''}} {{invalid.schoolName&&invalidFlash?'required-flash':''}}"
+          value="{{schoolQuery}}" maxlength="80" bindfocus="openSchools" bindinput="schoolInput" bindconfirm="closeSchools"
+          confirm-type="done" placeholder="选择学校或输入名称筛选"/>
+        <text class="school-chevron" catchtap="toggleSchools">{{schoolOpen?'⌃':'⌄'}}</text>
+      </view>
+      <view wx:if="{{schoolOpen}}" class="school-panel">
+        <loading-skeleton wx:if="{{schoolsLoading}}" variant="list"/>
+        <view wx:elif="{{schoolsError}}" class="school-empty">学校列表加载失败：{{schoolsError}}<button class="secondary" bindtap="loadSchools">重试</button></view>
+        <view wx:elif="{{!schools.length}}" class="school-empty">暂无可绑定学校</view>
+        <view wx:elif="{{!filteredSchools.length}}" class="school-empty">没有匹配的学校</view>
+        <scroll-view wx:else scroll-y class="school-options" style="height:{{filteredSchools.length>4?208:filteredSchools.length*52}}px">
+          <view wx:for="{{filteredSchools}}" wx:key="*this" class="school-option" data-name="{{item}}" bindtap="selectSchool">
+            <text>{{item}}</text><text wx:if="{{schoolName===item}}" class="school-selected">✓</text>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+    <loading-skeleton wx:if="{{loading}}" variant="list"/>
+    <view class="field"><text class="label">选择班级<text class="required-star">*</text></text><picker range="{{classes}}" range-key="label" value="{{classIndex<0?0:classIndex}}" disabled="{{!classes.length}}" bindchange="pickClass"><view class="picker {{invalid.classIndex?'required-invalid':''}} {{invalid.classIndex&&invalidFlash?'required-flash':''}}">{{classIndex<0?(classes.length?'请选择班级':(schoolName?'暂无可选班级':'请先选择学校')):classes[classIndex].label}}</view></picker></view>
+    <block wx:if="{{classIndex>=0}}">
+      <view class="field"><text class="label">亲属关系<text class="required-star">*</text></text><picker range="{{relations}}" value="{{relationIndex<0?0:relationIndex}}" bindchange="pickRelation"><view class="picker {{invalid.relationIndex?'required-invalid':''}} {{invalid.relationIndex&&invalidFlash?'required-flash':''}}">{{relationIndex<0?'请选择与学生的关系':relations[relationIndex]}}</view></picker></view>
+      <view class="field"><text class="label">学生姓名<text class="required-star">*</text></text><input class="picker {{invalid.studentName?'required-invalid':''}} {{invalid.studentName&&invalidFlash?'required-flash':''}}" value="{{studentName}}" maxlength="80" data-field="studentName" bindinput="input" placeholder="请输入孩子的全名"/></view>
+      <view class="field"><text class="label">本班学号<text class="required-star">*</text></text><input class="picker {{invalid.studentNumber?'required-invalid':''}} {{invalid.studentNumber&&invalidFlash?'required-flash':''}}" value="{{studentNumber}}" maxlength="40" type="number" data-field="studentNumber" bindinput="input" placeholder="请输入本班学号"/></view>
+      <view class="field"><text class="label">班主任全名<text class="required-star">*</text></text><input class="picker {{invalid.homeroomTeacherName?'required-invalid':''}} {{invalid.homeroomTeacherName&&invalidFlash?'required-flash':''}}" value="{{homeroomTeacherName}}" maxlength="80" data-field="homeroomTeacherName" bindinput="input" placeholder="请输入班主任全名"/></view>
+      <button class="secondary spaced" bindtap="findStudent" loading="{{loading}}" disabled="{{loading}}">查找学生</button>
+      <view wx:if="{{candidate}}" class="candidate"><view class="subtitle">选择匹配的学生<text class="required-star">*</text></view><view class="candidate-info">{{candidate.name}} · {{candidate.number}} 号</view><button class="secondary spaced {{invalid.candidateSelected?'required-invalid':''}} {{invalid.candidateSelected&&invalidFlash?'required-flash':''}}" bindtap="selectStudent">{{candidateSelected?'已选择该学生':'选择该学生'}}</button></view>
+      <checkbox-group bindchange="consentChange"><label class="required-choice {{invalid.guardianConsent?'required-invalid':''}} {{invalid.guardianConsent&&invalidFlash?'required-flash':''}}"><checkbox value="yes" checked="{{guardianConsent}}" />我已知晓照片用于我提交的学校作业收取<text class="required-star">*</text></label></checkbox-group>
+    </block>
+    <view wx:if="{{error}}" class="parent-error" role="alert">{{error}}</view>
+    <button class="primary spaced" loading="{{loading}}" disabled="{{loading}}" bindtap="bind">确认绑定</button>
+    <button class="secondary spaced" bindtap="switchIdentity" disabled="{{loading}}">更换身份</button>
+  </view>
+</view>

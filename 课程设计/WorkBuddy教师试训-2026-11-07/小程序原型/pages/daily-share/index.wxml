@@ -1,0 +1,22 @@
+<view class="native-page">
+  <view class="native-card"><view class="native-title">每日作业图文</view><view class="native-help">{{day}} · 汇总所选班级的全部作业。图片和下方文字内容一致。</view></view>
+  <loading-skeleton wx:if="{{loading}}" variant="detail"/>
+  <view wx:if="{{error}}" class="native-error" role="alert">{{error}}<button class="native-secondary" bindtap="load">重试</button></view>
+  <block wx:if="{{!loading&&!error}}">
+    <view class="native-card">
+      <view class="native-subtitle">分享图片 · {{count}} 项作业</view>
+      <image class="daily-poster" src="{{imagePath}}" mode="widthFix" show-menu-by-longpress="{{true}}"/>
+      <button class="native-primary" bindtap="shareImage">发送图片到微信</button>
+      <button class="native-secondary" bindtap="saveImage">保存图片到相册</button>
+      <view wx:if="{{imageError}}" class="native-error" role="alert">{{imageError}}</view>
+    </view>
+    <view class="native-card">
+      <view class="native-subtitle">同文文字</view>
+      <view class="daily-text" user-select="true">{{shareText}}</view>
+      <button class="native-secondary" bindtap="copyText">复制同文文字</button>
+    </view>
+    <view class="native-card"><view class="native-help">将图片发送到群后，可再粘贴文字。家长要进入自己的作业列表，可另外转发下面的入口。</view>
+      <button class="native-secondary" open-type="share">转发家长查看入口</button></view>
+  </block>
+  <canvas type="2d" id="posterCanvas" class="daily-canvas" style="width:720px;height:{{canvasHeight}}px"/>
+</view>

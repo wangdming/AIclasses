@@ -1,0 +1,16 @@
+@import "../../parent.wxss";
+.parent-error{margin-top:12px;padding:10px 12px;border-radius:8px;background:#fff0ed;color:#9c2f1d;font-size:15px;line-height:1.5}
+.school-backdrop{position:fixed;top:0;right:0;bottom:0;left:0;z-index:10;background:rgba(30,48,76,.12)}
+.school-field{position:relative;z-index:11}
+.school-control{position:relative}
+.page .school-input{width:100%;min-height:50px;box-sizing:border-box;padding:10px 50px 10px 12px}
+.school-chevron{position:absolute;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;width:44px;color:#667487;font-size:22px}
+.school-panel{position:absolute;left:0;right:0;top:100%;z-index:12;overflow:hidden;border:1px solid #d5e0ea;border-radius:11px;background:#fff;box-shadow:0 12px 28px rgba(35,56,83,.15)}
+.school-options{width:100%}
+.school-option{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:10px 14px;font-size:16px;line-height:1.45;word-break:break-all;border-bottom:1px solid #eef1f4}
+.school-option:nth-child(even){background:#f8fafc}
+.school-option:last-child{border-bottom:0}
+.school-selected{margin-left:12px;color:#258cf3;font-weight:600}
+.school-empty{padding:14px;color:#667487;font-size:15px;line-height:1.5}
+.school-empty button{margin-top:10px}
+.candidate-info{margin-top:9px;color:#334155;font-size:16px;line-height:1.45;word-break:break-all}

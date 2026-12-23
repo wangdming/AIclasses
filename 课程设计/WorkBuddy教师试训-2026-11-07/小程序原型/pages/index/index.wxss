@@ -1,0 +1,12 @@
+.home{min-height:100vh;box-sizing:border-box;padding:25px 16px 36px;background:#f6f7f9;color:#252d38}
+.hero{padding:26px 21px;margin-bottom:16px;border-radius:18px;background:#fff}
+.eyebrow{color:#248af0;font-size:13px;letter-spacing:1px;font-weight:600}
+.title{margin-top:8px;font-size:23px;line-height:1.35;font-weight:600}
+.intro{margin-top:8px;color:#667487;font-size:15px;line-height:1.55}
+.panel{padding:14px 16px;border-radius:18px;background:#fff}
+.entry{display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;width:100%;min-height:52px;padding:0 14px;margin:8px 0;border:1px solid #dce5ef;border-radius:12px;background:#fff;color:#252d38;font-size:16px;text-align:left;line-height:1.4}
+.entry::after{border:0}
+.entry:active{opacity:.78}
+.entry text{color:#268af0;font-size:22px;line-height:1}
+.entry.primary{color:#fff;border-color:#258cf3;background:#258cf3}
+.entry.primary text{color:#fff}

@@ -1,0 +1,23 @@
+.combined-section{background:#102636!important}
+.combined-section h1{max-width:1100px;font-size:clamp(38px,4.7vw,72px);margin:auto 0 28px}
+.combined-section p{font-size:clamp(18px,2.1vw,32px);max-width:1080px}
+.combined-section .slide-foot{margin-top:auto}
+.combined-evidence h2{font-size:clamp(27px,2.8vw,45px);margin:16px 0 24px}
+.evidence-grid{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(230px,1fr);gap:28px;min-height:0;flex:1;align-items:center}
+.evidence-shot{display:block;min-width:0;height:100%;max-height:490px;overflow:hidden;border:1px solid #d9dfda;border-radius:8px;background:#fff}
+.evidence-shot img{width:100%;height:100%;object-fit:contain;display:block}
+.evidence-copy{display:flex;flex-direction:column;gap:18px;min-width:0}
+.evidence-copy strong{font-size:clamp(20px,1.9vw,29px);line-height:1.45;color:#173348}
+.evidence-copy p{font-size:clamp(13px,1.2vw,18px);line-height:1.6}
+.evidence-copy a,.feature-link{font-size:15px;font-weight:800;text-underline-offset:4px;color:#197c76}
+.combined-feature .slide-copy h2{font-size:clamp(32px,3.4vw,55px)}
+.combined-feature .slide-copy p{font-size:clamp(17px,1.7vw,25px)}
+.combined-feature .visual img{max-height:480px}
+.combined-feature .feature-link{color:#9fe1dc}
+.feature-empty{font-family:"Songti SC",serif;font-size:clamp(40px,5vw,76px);line-height:1.5;color:#a9dfd3;text-align:center}
+.combined-boundaries h2{font-size:clamp(32px,3.3vw,53px);margin:16px 0 24px}
+.boundary-lines{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;flex:1;align-content:center}
+.boundary-lines p{font-size:clamp(17px,1.7vw,26px);line-height:1.5;margin:0;padding:18px 22px;background:#eef4f2;border-left:5px solid #2b9a8e;border-radius:4px;color:#173348}
+.combined-boundaries .slide-foot{margin-top:auto}
+@media(max-width:900px){.evidence-grid{grid-template-columns:1fr;gap:14px;align-items:start}.evidence-shot{height:36vh;min-height:185px;max-height:360px}.evidence-copy{gap:8px}.combined-evidence h2{margin:10px 0 15px}.combined-section h1{font-size:clamp(36px,7.6vw,66px)}}
+@media(max-width:600px){.combined-evidence{padding:18px}.evidence-shot{height:30vh;min-height:160px}.evidence-copy strong{font-size:19px}.evidence-copy p{font-size:13px}.evidence-copy a{font-size:13px}.combined-evidence h2{font-size:27px}.combined-feature .slide-copy h2{font-size:32px}.combined-feature .slide-copy p{font-size:16px}.combined-feature .visual{min-height:200px}.combined-section p{font-size:19px}.boundary-lines{grid-template-columns:1fr;gap:8px}.boundary-lines p{font-size:15px;padding:8px 12px}.combined-boundaries h2{font-size:28px;margin:6px 0}}

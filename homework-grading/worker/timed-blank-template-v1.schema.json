@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["decision", "reason", "placement"],
+  "properties": {
+    "decision": {"type": "string", "enum": ["existing", "add", "uncertain"]},
+    "reason": {"type": "string", "maxLength": 500},
+    "placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": {"type": "number", "minimum": 0, "maximum": 1},
+        "y": {"type": "number", "minimum": 0, "maximum": 1},
+        "w": {"type": "number", "minimum": 0, "maximum": 1},
+        "h": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    }
+  }
+}
