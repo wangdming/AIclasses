@@ -1,0 +1,60 @@
+name: 教师模拟试用反馈
+description: 仅用于公开手册中的虚构任务。请勿附图或填写真实课堂信息。
+title: "[教师试用] 模拟任务反馈"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这是公开页面，会显示 GitHub 用户名。** 请先阅读[试用手册](https://github.com/wangdming/AIclasses/blob/main/docs/teacher-trial.md)。仅提交模拟任务结果，不要填写姓名、学校、联系方式、真实学生资料、成绩或图片。请保持标题前缀以便团队归类。反馈不会自动作为教师评价转载。
+  - type: dropdown
+    id: task
+    attributes:
+      label: 模拟任务
+      options:
+        - A 批改作业工具
+        - B 统计作业工具
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 操作范围
+      options:
+        - 使用课业时修完成模拟操作
+        - 使用课业时修尝试但未完成
+        - 仅阅读手册或使用试算表
+        - 其他工具或纸面演练
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: 相比原方法的总用时
+      options:
+        - 更短
+        - 相同
+        - 更长
+        - 未完成或未计时
+    validations:
+      required: true
+  - type: dropdown
+    id: check
+    attributes:
+      label: 对照答案后最需要关注什么
+      options:
+        - 无差异
+        - 识读与评分建议
+        - 缺页或无法判断
+        - 重复提交或补交统计
+        - 人数正确但名单有误
+        - 没有试用权限或无法完成
+        - 其他情况或未核对
+    validations:
+      required: true
+  - type: checkboxes
+    id: public
+    attributes:
+      label: 发布前检查
+      options:
+        - label: 我理解此反馈公开可见，仅记录虚构练习，未附加个人或学生资料。
+          required: true
