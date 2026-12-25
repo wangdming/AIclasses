@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { marked } from 'marked';
 import './scripts/build-combined.mjs';
+import { metadata, intro, product, productPath, company, robots, sitemap } from './scripts/public-pages.mjs';
 
 const siteDir = dirname(fileURLToPath(import.meta.url));
 const projectDir = resolve(siteDir, '..');
@@ -122,9 +123,9 @@ const policyUrlByFolder = new Map([
 ]);
 const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const docUrl = id => `/docs/${id}.html`;
-const nav = (current = '') => `<header class="site-header"><div class="shell nav-shell"><a class="brand" href="/" aria-label="AI课程设计研究站首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>AI课程设计<span class="brand-small">研究站</span></span></a><button class="menu-toggle" type="button" aria-label="展开导航" aria-expanded="false">菜单 <span aria-hidden="true">☰</span></button><nav class="main-nav" aria-label="主导航"><a href="/#presentations">演讲稿</a><a ${current==='courses'?'aria-current="page"':''} href="/#courses">课程</a><a ${current==='thinking'?'aria-current="page"':''} href="/#approach">设计思路</a><a ${current==='value'?'aria-current="page"':''} href="/#value">价值</a><a ${current==='materials'?'aria-current="page"':''} href="/#materials">资料</a><a href="/grading/teacher.html">教师工作台</a></nav></div></header>`;
-const footer = `<footer class="site-footer"><div class="shell">苏州中小学 AI 课程研究 · 试教方案不构成招生或结课承诺</div></footer>`;
-const page = (title, description, body, current = '') => `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f3ec"><meta name="description" content="${escapeHtml(description)}"><title>${escapeHtml(title)} · AI课程设计研究站</title><link rel="stylesheet" href="/style.css?v=${styleVersion}"></head><body>${nav(current)}${body}${footer}<button class="back-to-top" type="button" aria-label="返回顶部" hidden><span aria-hidden="true">↑</span>返回顶部</button><script src="/site.js?v=${scriptVersion}" defer></script></body></html>`;
+const nav = (current = '') => `<header class="site-header"><div class="shell nav-shell"><a class="brand" href="/" aria-label="蛾术时修首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>蛾术时修</span></a><button class="menu-toggle" type="button" aria-label="展开导航" aria-expanded="false">菜单 <span aria-hidden="true">☰</span></button><nav class="main-nav" aria-label="主导航"><a href="/#presentations">演讲稿</a><a ${current==='courses'?'aria-current="page"':''} href="/#courses">课程</a><a ${current==='thinking'?'aria-current="page"':''} href="/#approach">设计思路</a><a ${current==='value'?'aria-current="page"':''} href="/#value">价值</a><a ${current==='materials'?'aria-current="page"':''} href="/#materials">资料</a><a href="/grading/teacher.html">教师工作台</a></nav></div></header>`;
+const footer = `<footer class="site-footer"><div class="shell">蛾术时修 · ${company} · 试教方案不构成招生或结课承诺</div></footer>`;
+const page = (path, title, description, body, current = '') => `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f3ec"><meta name="description" content="${escapeHtml(description)}">${metadata(path, path === '/' ? title : title + ' · 蛾术时修', description, escapeHtml)}<link rel="stylesheet" href="/style.css?v=${styleVersion}"></head><body>${nav(current)}${body}${footer}<button class="back-to-top" type="button" aria-label="返回顶部" hidden><span aria-hidden="true">↑</span>返回顶部</button><script src="/site.js?v=${scriptVersion}" defer></script></body></html>`;
 
 const recentMaterials = [
   { type: '政策与规则', title: 'AI 教育与企业支持政策资料', desc: '25 份苏州、江苏和国家文件：资料来源、支持内容、适用条件与原文。', date: '2026-11-12', url: '/materials/policies.html' },
@@ -144,10 +145,10 @@ const policySources = [
 const evidenceEntry = (item, label) => {
   return `<section class="source-entry"><div class="source-copy" style="grid-column:1/-1"><span class="eyebrow">${escapeHtml(label)}</span><h3>${escapeHtml(item.title)}</h3><p class="source-summary">${escapeHtml(item.support)}</p><p class="source-caveat">${escapeHtml(item.status)}</p><div class="source-actions"><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">打开来源原文 ↗</a></div></div></section>`;
 };
-const materialPage = (title, description, lead, groups) => {
+const materialPage = (path, title, description, lead, groups) => {
   const toc = groups.map(group => `<a href="#${group.id}">${escapeHtml(group.title)} <span>${group.items.length}</span></a>`).join('');
   const sections = groups.map(group => `<section class="source-group" id="${group.id}"><div class="source-group-head"><h2>${escapeHtml(group.title)}</h2><span>${group.items.length} 项</span></div>${group.items.map(item => evidenceEntry(item, item.sourceType ?? item.area)).join('')}</section>`).join('');
-  return page(title, description, `<main class="article-page material-page"><div class="shell"><a class="back-link" href="/#materials">← 资料</a><div class="material-intro"><span class="eyebrow">2026-11-12</span><h1>${escapeHtml(title)}</h1><p>${escapeHtml(lead)}</p></div><nav class="material-toc" aria-label="本页分组">${toc}</nav><article class="document material-document">${sections}</article></div></main>`, 'materials');
+  return page(path, title, description, `<main class="article-page material-page"><div class="shell"><a class="back-link" href="/#materials">← 资料</a><div class="material-intro"><span class="eyebrow">2026-11-12</span><h1>${escapeHtml(title)}</h1><p>${escapeHtml(lead)}</p></div><nav class="material-toc" aria-label="本页分组">${toc}</nav><article class="document material-document">${sections}</article></div></main>`, 'materials');
 };
 
 const stages = [
@@ -159,7 +160,7 @@ const stages = [
 const stageCard = ([grade,title,schedule,target]) => `<a href="${docUrl(target)}"><small>${grade}</small><h3>${title}</h3><small>${schedule}</small></a>`;
 
 const home = `<main id="top" class="catalog shell">
-  <h1>中小学 AI 课程研究</h1>
+  ${intro}
   <section id="presentations">
     <h2>演讲稿</h2>
     <div class="catalog-links">
@@ -209,7 +210,8 @@ await mkdir(docsDir, { recursive: true });
 await mkdir(materialsDir, { recursive: true });
 await mkdir(join(outDir, 'courseware'), { recursive: true });
 await copyFile(resolve(projectDir, '课件/可信文化问答助手-互动课件样章.html'), join(outDir, 'courseware/sample.html'));
-await writeFile(join(outDir, 'index.html'), page('首页', '苏州地区中小学课外 AI 课程的资料、设计思路与首轮课程方案。', home));
+await writeFile(join(outDir, 'index.html'), page('/', '蛾术时修｜教师作业管理、学情分析与中小学 AI 课程', `蛾术时修由${company}运营，提供课业时修微信小程序介绍、教师工作台入口和中小学 AI 课程方案。`, home));
+await writeFile(join(outDir, productPath.slice(1)), page(productPath, '课业时修微信小程序｜作业布置、收交与教师复核', '了解课业时修如何帮助中小学教师布置作业、核对家长提交的照片、复核批改建议和跟踪学生学情。', product));
 for (const doc of docs) {
   const sourcePath = resolve(projectDir, doc.file);
   const markdown = await readFile(sourcePath, 'utf8');
@@ -241,15 +243,15 @@ for (const doc of docs) {
   const backLabel = doc.group === '价值' ? '学AI的价值' : doc.group === '资料' ? '资料' : doc.group === '思路' ? '课程思路' : '课程方案';
   const docLabel = doc.group === '价值' ? '机构宣传主张整理' : doc.group === '资料' ? '资料核验记录' : doc.group === '思路' ? '项目课程设计原则' : '项目试教方案';
   const article = `<main class="article-page"><div class="shell"><a class="back-link" href="/#${backTarget}">← 返回${backLabel}</a><div class="article-layout"><article class="document"><div class="document-label">${docLabel} · ${doc.date}</div>${html}</article></div></div></main>`;
-  await writeFile(join(docsDir, `${doc.id}.html`), page(doc.title, doc.desc, article, current));
+  await writeFile(join(docsDir, `${doc.id}.html`), page(docUrl(doc.id), doc.title, doc.desc, article, current));
 }
-await writeFile(join(materialsDir, 'policies.html'), materialPage(
+await writeFile(join(materialsDir, 'policies.html'), materialPage('/materials/policies.html',
   'AI 教育与企业应用政策资料',
   '25份苏州、江苏与国家的AI教育及企业应用相关政策资料，附资料来源、摘要和原文。',
   '按苏州教育、苏州企业、江苏省和国家四组整理。包含正式政策、场景征集与申报通知；资料整理于2026年11月12日。每条“支持内容”是本站概括，文件效力、资格、金额和申报时限以来源原文为准。本清单不是全国政策全量，也不表示本项目已经获得扶持。',
   policyGroups,
 ));
-await writeFile(join(materialsDir, 'progress.html'), materialPage(
+await writeFile(join(materialsDir, 'progress.html'), materialPage('/materials/progress.html',
   'AI 教育赛事与学校实践进展',
   '6项苏州及全国AI教育赛事、校内活动与能力认证资料，附资料来源、数据口径和原文。',
   '按苏州本地和全国范围整理六项公开材料，资料整理于2026年11月12日。比赛规模、学校活动和社会化认证是外部进展，不代表本项目的教学成效；报名、入围、获奖和获得评级的人数不能混用。',
@@ -340,7 +342,8 @@ for (const name of ['ai-courses.html', 'eshuxiushi.html', 'combined.html']) {
   const html = await readFile(target, 'utf8');
   await writeFile(target, html.replace('/decks/deck.css', `/decks/deck.css?v=${deckStyleVersion}`).replace('/decks/combined.css', `/decks/combined.css?v=${combinedStyleVersion}`).replace('/decks/deck.js', `/decks/deck.js?v=${deckScriptVersion}`).replace('/decks/eshuxiushi.css', `/decks/eshuxiushi.css?v=${productDeckStyleVersion}`).replace('/decks/eshuxiushi.js', `/decks/eshuxiushi.js?v=${productDeckScriptVersion}`));
 }
-await writeFile(join(outDir, 'robots.txt'), 'User-agent: *\nAllow: /\n');
+await writeFile(join(outDir, 'robots.txt'), robots);
+await writeFile(join(outDir, 'sitemap.xml'), sitemap);
 async function addGlassStyles(directory){
   for(const entry of await readdir(directory,{withFileTypes:true})){
     const path=join(directory,entry.name);

@@ -1,6 +1,8 @@
-# AIclasses · 中小学 AI 课程与教师作业工具
+# AIclasses · 蛾术时修网站与课业时修微信小程序
 
-这里有两条可以独立使用的学习路径。教师可以从一节课的教学设计出发，用虚构数据演示模型怎样分类、何时应该拒答。开发者可以运行蛾术时修的课程网站、教师工作台、作业服务和课业时修微信小程序，研究从收件到教师复核的流程。
+[蛾术时修](https://www.wswy.top/) 是苏州唯实启维人工智能科技有限公司面向国内中小学教师的网站，提供教师工作台与中小学 AI 课程资料。**课业时修**是配套微信小程序，帮助教师布置和收取作业，家长可以按学校开放的方式提交作业照片。教师通过网页工作台复核批改建议、查看学生学情。学生身份、错因与最终评价由教师确认。
+
+AIclasses 是开源项目名。这里可以查看[小程序与教师工作台说明](docs/teacher-guide.md)、[作业处理模块](homework-grading/)及[开发环境说明](docs/development.md)。开源代码可以本地运行，在线服务的使用范围以学校和微信端实际开放情况为准。
 
 ## 十分钟内可以做什么
 
@@ -21,6 +23,7 @@
 npm ci --prefix 网站
 npm run build --prefix 网站
 python3 scripts/check-site.py
+node 网站/scripts/check-public.mjs
 python3 -m http.server 8765 --bind 127.0.0.1 --directory 网站/dist
 ```
 
