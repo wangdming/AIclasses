@@ -14,13 +14,13 @@ for (const path of publicPaths) {
   assert.ok(html.includes(`rel="canonical" href="${origin + path}"`));
   assert.ok(html.includes(`property="og:url" content="${origin + path}"`));
   const graph = JSON.parse(html.match(/application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
-  assert.equal(graph.find(n => n['@type']==='WebSite').name,'蛾术时修');
+  assert.equal(graph.find(n => n['@type']==='WebSite').name,'课业时修');
   assert.equal(graph.find(n => n['@type']==='Organization').name, company);
   const page = graph.find(n => n['@type']==='WebPage');
   assert.equal(page.url, origin + path);
   if (path===productPath) assert.equal(page.mainEntity.name,'课业时修');
   if (path==='/' || path===productPath) {
-    for (const name of [company, repo, '课业时修','蛾术时修']) assert.ok(html.split('<body>')[1].includes(name));
+    for (const name of [company, repo, '课业时修','/logo.png']) assert.ok(html.split('<body>')[1].includes(name));
     assert.equal(html.match(/<h1>/g)?.length, 1);
   }
 }

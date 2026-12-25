@@ -123,9 +123,9 @@ const policyUrlByFolder = new Map([
 ]);
 const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const docUrl = id => `/docs/${id}.html`;
-const nav = (current = '') => `<header class="site-header"><div class="shell nav-shell"><a class="brand" href="/" aria-label="蛾术时修首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>蛾术时修</span></a><button class="menu-toggle" type="button" aria-label="展开导航" aria-expanded="false">菜单 <span aria-hidden="true">☰</span></button><nav class="main-nav" aria-label="主导航"><a href="/#presentations">演讲稿</a><a ${current==='courses'?'aria-current="page"':''} href="/#courses">课程</a><a ${current==='thinking'?'aria-current="page"':''} href="/#approach">设计思路</a><a ${current==='value'?'aria-current="page"':''} href="/#value">价值</a><a ${current==='materials'?'aria-current="page"':''} href="/#materials">资料</a><a href="/grading/teacher.html">教师工作台</a></nav></div></header>`;
-const footer = `<footer class="site-footer"><div class="shell">蛾术时修 · ${company} · 试教方案不构成招生或结课承诺</div></footer>`;
-const page = (path, title, description, body, current = '') => `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f3ec"><meta name="description" content="${escapeHtml(description)}">${metadata(path, path === '/' ? title : title + ' · 蛾术时修', description, escapeHtml)}<link rel="stylesheet" href="/style.css?v=${styleVersion}"></head><body>${nav(current)}${body}${footer}<button class="back-to-top" type="button" aria-label="返回顶部" hidden><span aria-hidden="true">↑</span>返回顶部</button><script src="/site.js?v=${scriptVersion}" defer></script></body></html>`;
+const nav = (current = '') => `<header class="site-header"><div class="shell nav-shell"><a class="brand" href="/" aria-label="课业时修首页"><img src="/logo.png" alt="" width="30" height="30"><span>课业时修</span></a><button class="menu-toggle" type="button" aria-label="展开导航" aria-expanded="false">菜单 <span aria-hidden="true">☰</span></button><nav class="main-nav" aria-label="主导航"><a href="/#presentations">演讲稿</a><a ${current==='courses'?'aria-current="page"':''} href="/#courses">课程</a><a ${current==='thinking'?'aria-current="page"':''} href="/#approach">设计思路</a><a ${current==='value'?'aria-current="page"':''} href="/#value">价值</a><a ${current==='materials'?'aria-current="page"':''} href="/#materials">资料</a><a href="/grading/teacher.html">教师工作台</a></nav></div></header>`;
+const footer = `<footer class="site-footer"><div class="shell">课业时修 · ${company} · 试教方案不构成招生或结课承诺</div></footer>`;
+const page = (path, title, description, body, current = '') => `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f3ec"><meta name="description" content="${escapeHtml(description)}">${metadata(path, path === '/' ? title : title + ' · 课业时修', description, escapeHtml)}<link rel="stylesheet" href="/style.css?v=${styleVersion}"></head><body>${nav(current)}${body}${footer}<button class="back-to-top" type="button" aria-label="返回顶部" hidden><span aria-hidden="true">↑</span>返回顶部</button><script src="/site.js?v=${scriptVersion}" defer></script></body></html>`;
 
 const recentMaterials = [
   { type: '政策与规则', title: 'AI 教育与企业支持政策资料', desc: '25 份苏州、江苏和国家文件：资料来源、支持内容、适用条件与原文。', date: '2026-11-12', url: '/materials/policies.html' },
@@ -166,7 +166,7 @@ const home = `<main id="top" class="catalog shell">
     <div class="catalog-links">
       <a href="/decks/combined.html">政策、进展与师生课程 <small>合辑 · 46 页</small></a>
       <a href="/decks/ai-courses.html">学生课程 <small>8 页</small></a>
-      <a href="/decks/eshuxiushi.html">蛾术时修 <small>教师工具 · 36 页</small></a>
+      <a href="/decks/eshuxiushi.html">课业时修 <small>教师工具 · 36 页</small></a>
     </div>
   </section>
   <section id="courses">
@@ -210,7 +210,7 @@ await mkdir(docsDir, { recursive: true });
 await mkdir(materialsDir, { recursive: true });
 await mkdir(join(outDir, 'courseware'), { recursive: true });
 await copyFile(resolve(projectDir, '课件/可信文化问答助手-互动课件样章.html'), join(outDir, 'courseware/sample.html'));
-await writeFile(join(outDir, 'index.html'), page('/', '蛾术时修｜教师作业管理、学情分析与中小学 AI 课程', `蛾术时修由${company}运营，提供课业时修微信小程序介绍、教师工作台入口和中小学 AI 课程方案。`, home));
+await writeFile(join(outDir, 'index.html'), page('/', '课业时修｜教师作业管理、学情分析与中小学 AI 课程', `课业时修由${company}运营，提供课业时修微信小程序介绍、教师工作台入口和中小学 AI 课程方案。`, home));
 await writeFile(join(outDir, productPath.slice(1)), page(productPath, '课业时修微信小程序｜作业布置、收交与教师复核', '了解课业时修如何帮助中小学教师布置作业、核对家长提交的照片、复核批改建议和跟踪学生学情。', product));
 for (const doc of docs) {
   const sourcePath = resolve(projectDir, doc.file);
@@ -351,13 +351,14 @@ async function addGlassStyles(directory){
     if(!entry.isFile()||!entry.name.endsWith('.html'))continue;
     if(path===join(outDir,'decks','eshuxiushi.html')){
       const deck=await readFile(path,'utf8');
-      await writeFile(path,deck.replace('</head>',`<link rel="stylesheet" href="/minimal.css?v=${minimalVersion}"></head>`));
+      await writeFile(path,deck.replace('</head>',`<link rel="icon" type="image/png" href="/logo.png"><link rel="stylesheet" href="/minimal.css?v=${minimalVersion}"></head>`));
       continue;
     }
     const html=await readFile(path,'utf8');
     if(!html.includes('</head>'))continue;
-    await writeFile(path,html.replace('</head>',`<link rel="stylesheet" href="/glass.css?v=${glassVersion}"><link rel="stylesheet" href="/ui-components.css?v=${componentsVersion}"><link rel="stylesheet" href="/minimal.css?v=${minimalVersion}"><script src="/micro-interactions.js?v=${microVersion}" defer></script></head>`).replace('/components-demo.js"',`/components-demo.js?v=${componentsDemoVersion}"`));
+    await writeFile(path,html.replace('</head>',`<link rel="icon" type="image/png" href="/logo.png"><link rel="stylesheet" href="/glass.css?v=${glassVersion}"><link rel="stylesheet" href="/ui-components.css?v=${componentsVersion}"><link rel="stylesheet" href="/minimal.css?v=${minimalVersion}"><script src="/micro-interactions.js?v=${microVersion}" defer></script></head>`).replace('/components-demo.js"',`/components-demo.js?v=${componentsDemoVersion}"`));
   }
 }
+await copyFile(join(siteDir,'src/logo.png'),join(outDir,'logo.png'));
 await addGlassStyles(outDir);
 console.log(`Built ${(await readdir(outDir,{recursive:true})).filter(path=>path.endsWith('.html')).length} pages in ${outDir}`);

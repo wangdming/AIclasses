@@ -35,7 +35,11 @@
   toggle.setAttribute('aria-expanded', 'false');
   const brand = document.createElement('a');
   brand.href = '/grading/teacher.html';
-  brand.textContent = '蛾术时修';
+  brand.textContent = '课业时修';
+  const mark = document.createElement('img');
+  mark.src = '/logo.png'; mark.alt = ''; mark.width = mark.height = 24;
+  mark.style.cssText = 'vertical-align:middle;margin-right:5px';
+  brand.prepend(mark);
   const title = document.createElement('strong');
   title.textContent = path === '/grading/teacher.html' ? '教师工作台' : active[1];
   if (path === '/grading/teacher.html') {

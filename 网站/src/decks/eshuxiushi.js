@@ -2,7 +2,7 @@
 const screenshotAssets = {};
 
 const raw = `
-序章|A LEARNING WORKFLOW, MADE VISIBLE|蛾术时修|从班级与学生信息出发，连接作业收集、批改、学情与个性化练习。|cover|现有功能与未来规划|班级与学生管理;作业发布与收集;作业批改;学习记录与学情生成;个性化作业;学校与平台管理|面向教师、学校与家庭
+序章|A LEARNING WORKFLOW, MADE VISIBLE|课业时修|从班级与学生信息出发，连接作业收集、批改、学情与个性化练习。|cover|现有功能与未来规划|班级与学生管理;作业发布与收集;作业批改;学习记录与学情生成;个性化作业;学校与平台管理|面向教师、学校与家庭
 序章|02 / THE FULL PICTURE|五类角色，围绕同一位学生|教师核对结果，家长提交作业，学校管理权限，学生查看已开放的信息。|roles|现有角色与权限框架|教师;家长;学生;学校管理;平台管理|各角色只见授权内容
 序章|03 / FUNCTION MAP|六项功能，串起教学闭环|六个功能章节依次说明服务对象、作业流程、教学反馈和管理保障。|flow|产品主流程|班级与学生管理;作业发布与收集;作业批改;学习记录与学情生成;个性化作业;学校与平台管理|现有功能与规划功能均按页标注
 班级与学生管理|CHAPTER 01 / CLASS & STUDENTS|班级与学生管理|教师从班级进入工作，核对学生名册和信息开放范围。|chapter|现有网页功能；学生端为应用方案|班级入口;学生名册;权限范围;学生端|先明确服务对象
@@ -37,7 +37,7 @@ const raw = `
 学校与平台管理|33 / SCHOOL|学校管理：组织、名册与开放范围|新学校家长拍照渠道默认开放，学校可关闭；关闭后重新开放由管理员确认。|screen:school|现有网页功能|年级班级;成员账号;学生名册;渠道开关|现有网页功能 · 界面示意
 学校与平台管理|34 / PLATFORM|平台管理：查看用量与质量|平台查看账号权限、Agent 用量、性能趋势和质量复核入口。|screen:platform|现有网页功能 · 界面示意|学校与角色;Agent 用量;性能监控;质量复核|运行指标与教学质量分别评估
 学校与平台管理|35 / ACCESS|一个账号，多种角色|按角色与学校范围开放入口，敏感操作由服务端校验。|layers|现有账号与权限框架|身份验证;角色选择;学校范围;操作审计|操作范围以当前权限为准
-尾声|36 / THE VISION|让每一步学习反馈都有据可查|以作业收集、辅助批改和教师核对为基础，逐步连接长期学情与分层练习。|closing|蛾术时修 · 产品愿景|减轻重复整理;让反馈可核查;连接长期学情;支持因材施教|让教师更了解每位学生`;
+尾声|36 / THE VISION|让每一步学习反馈都有据可查|以作业收集、辅助批改和教师核对为基础，逐步连接长期学情与分层练习。|closing|课业时修 · 产品愿景|减轻重复整理;让反馈可核查;连接长期学情;支持因材施教|让教师更了解每位学生`;
 const slides = raw.trim().split('\n').map(line => {
   const [section, eyebrow, title, lead, kind, status, items, note] = line.split('|');
   const [type, screen] = kind.split(':');
@@ -98,19 +98,19 @@ function gallery(slide) {
 function screenshot(slide) {
   const galleryMarkup = gallery(slide);
   if (galleryMarkup) return galleryMarkup;
-  return `<div class="pd-ui-shell"><div class="pd-ui-sidebar"><span class="pd-ui-logo">蛾</span><span class="pd-ui-side-line active"></span><span class="pd-ui-side-line"></span><span class="pd-ui-side-line"></span><span class="pd-ui-side-line short"></span></div><div class="pd-ui-main"><div class="pd-ui-header"><span>蛾术时修 / 工作空间</span><span class="pd-ui-avatar">示</span></div><div class="pd-ui-summary"><span class="pd-ui-summary-label">WORKSPACE</span><strong>${esc(slide.note.split(' · ').at(-1))}</strong><small>清晰的流程与可核对的状态</small></div><div class="pd-ui-rows">${slide.items.map(row).join('')}</div></div><span class="pd-shot-label">功能布局示意</span></div>`;
+  return `<div class="pd-ui-shell"><div class="pd-ui-sidebar"><img class="pd-ui-logo" alt="" src="/logo.png" style="padding:0;background:none;transform:none"><span class="pd-ui-side-line active"></span><span class="pd-ui-side-line"></span><span class="pd-ui-side-line"></span><span class="pd-ui-side-line short"></span></div><div class="pd-ui-main"><div class="pd-ui-header"><span>课业时修 / 工作空间</span><span class="pd-ui-avatar">示</span></div><div class="pd-ui-summary"><span class="pd-ui-summary-label">WORKSPACE</span><strong>${esc(slide.note.split(' · ').at(-1))}</strong><small>清晰的流程与可核对的状态</small></div><div class="pd-ui-rows">${slide.items.map(row).join('')}</div></div><span class="pd-shot-label">功能布局示意</span></div>`;
 }
 function phone(slide) {
   const galleryMarkup = gallery(slide);
   if (galleryMarkup) return galleryMarkup;
-  const body = `<div class="pd-phone-status">9:41 <span>•••</span></div><div class="pd-phone-title">蛾术时修</div><div class="pd-phone-hero"><span>WORKSPACE</span><strong>${esc(slide.items[0])}</strong></div>${slide.items.slice(1).map((x,i)=>`<div class="pd-phone-row"><span class="pd-phone-dot">${i+1}</span>${esc(x)}<span class="pd-phone-chevron">›</span></div>`).join('')}<div class="pd-phone-bottom">功能布局示意</div>`;
+  const body = `<div class="pd-phone-status">9:41 <span>•••</span></div><div class="pd-phone-title">课业时修</div><div class="pd-phone-hero"><span>WORKSPACE</span><strong>${esc(slide.items[0])}</strong></div>${slide.items.slice(1).map((x,i)=>`<div class="pd-phone-row"><span class="pd-phone-dot">${i+1}</span>${esc(x)}<span class="pd-phone-chevron">›</span></div>`).join('')}<div class="pd-phone-bottom">功能布局示意</div>`;
   return `<div class="pd-phone-frame"><div class="pd-phone-notch"></div>${body}</div><div class="pd-phone-orbit" aria-hidden="true"></div>`;
 }
 function visual(slide) {
   switch (slide.type) {
-    case 'cover': return `<div class="pd-cover-art"><div class="pd-orbit orbit-a"></div><div class="pd-orbit orbit-b"></div><div class="pd-core"><span>蛾术时修</span><strong>有据<br>可查</strong></div>${featureChapters.map(([name],i)=>`<span class="pd-node node-${i+1}"><i>${String(i+1).padStart(2,'0')}</i>${esc(name)}</span>`).join('')}</div>`;
+    case 'cover': return `<div class="pd-cover-art"><div class="pd-orbit orbit-a"></div><div class="pd-orbit orbit-b"></div><div class="pd-core"><span>课业时修</span><strong>有据<br>可查</strong></div>${featureChapters.map(([name],i)=>`<span class="pd-node node-${i+1}"><i>${String(i+1).padStart(2,'0')}</i>${esc(name)}</span>`).join('')}</div>`;
     case 'statement': return `<div class="pd-statement-art"><span>01</span><strong>纸面<br>→ 数据<br>→ 反馈</strong><div class="pd-statement-line"></div></div>`;
-    case 'chapter': return `<div class="pd-chapter-art"><span>蛾术时修 / PRODUCT SYSTEM</span><div>${slide.items.map((x,i)=>`<p><i>${String(i+1).padStart(2,'0')}</i>${esc(x)}</p>`).join('')}</div></div>`;
+    case 'chapter': return `<div class="pd-chapter-art"><span>课业时修 / PRODUCT SYSTEM</span><div>${slide.items.map((x,i)=>`<p><i>${String(i+1).padStart(2,'0')}</i>${esc(x)}</p>`).join('')}</div></div>`;
     case 'roles': return `<div class="pd-roles-art"><div class="pd-roles-center">学生的<br>学习过程</div>${slide.items.map((x,i)=>`<span class="pd-role role-${i}">${esc(x)}</span>`).join('')}</div>`;
     case 'flow': return `<div class="pd-flow-art">${slide.items.map((x,i)=>`<div class="pd-flow-step"><span>${String(i+1).padStart(2,'0')}</span><strong>${esc(x)}</strong></div>`).join('')}</div>`;
     case 'screen': return screenshot(slide);
@@ -120,7 +120,7 @@ function visual(slide) {
     case 'rubric': return gallery(slide) || `<div class="pd-rubric-art"><div class="pd-rubric-top"><span>评分标准 / 示例结构</span><b>原始分值 → 百分制</b></div>${slide.items.map((x,i)=>`<div class="pd-rubric-row"><span>${String(i+1).padStart(2,'0')}</span><strong>${esc(x)}</strong><em>${i<2?'已记录':'待核对'}</em></div>`).join('')}<div class="pd-rubric-bottom">题号、答案与分值保持可追溯</div></div>`;
     case 'evidence': return `<div class="pd-evidence-art"><div class="pd-evidence-source">${slide.items.slice(0,3).map((x,i)=>`<div><span>0${i+1} / RECORD</span><strong>${esc(x)}</strong><small>在日常流程中产生</small></div>`).join('')}</div><div class="pd-evidence-link" aria-hidden="true"></div><div class="pd-evidence-destination"><span>LONGITUDINAL VIEW</span><strong>${esc(slide.items[3])}</strong><small>同一身份 · 授权范围 · 教师核对</small></div></div>`;
     case 'profile': return `<div class="pd-profile-art"><div class="pd-profile-top"><span>学情草案 / 概念界面</span><b>待教师核对</b></div><div class="pd-profile-main"><strong>跨时间的学习线索</strong><p>仅依据可追溯记录，区分观察事实、推论与证据不足。</p></div><div class="pd-profile-list">${slide.items.map((x,i)=>`<div><span>0${i+1}</span><b>${esc(x)}</b><small>${i===3?'教师决定是否采用':'关联来源记录'}</small></div>`).join('')}</div><div class="pd-profile-foot">作业、考试判断可追溯；教师结合谈话记录核对</div></div>`;
-    case 'compare': return `<div class="pd-compare-art"><div class="pd-compare-col"><span>单次批改流程</span><strong>看见这一份</strong><p>输入本次作答</p><p>输出本次反馈</p><p>长期分析需另行整理历史</p></div><div class="pd-compare-col future"><span>蛾术时修 · 未来核心</span><strong>看见一段时间</strong><p>日常流程持续积累</p><p>关联作业、考试历史</p><p>教师结合谈话记录核对</p></div></div>`;
+    case 'compare': return `<div class="pd-compare-art"><div class="pd-compare-col"><span>单次批改流程</span><strong>看见这一份</strong><p>输入本次作答</p><p>输出本次反馈</p><p>长期分析需另行整理历史</p></div><div class="pd-compare-col future"><span>课业时修 · 未来核心</span><strong>看见一段时间</strong><p>日常流程持续积累</p><p>关联作业、考试历史</p><p>教师结合谈话记录核对</p></div></div>`;
     case 'adaptive': return `<div class="pd-adaptive-art"><div class="pd-adaptive-head"><span>PERSONALIZED PRACTICE / 概念示意</span><strong>同一学习目标 · 不同练习路径</strong></div><div class="pd-adaptive-rows"><div><span>学生 A / 需要巩固</span><b>基础理解练习</b><small>围绕反复出现的错处</small></div><div><span>学生 B / 正在迁移</span><b>情境应用练习</b><small>提高任务中的应用难度</small></div><div><span>学生 C / 表达提升</span><b>解释与表达练习</b><small>练习说明判断依据</small></div></div><div class="pd-adaptive-foot">AI 提出草案 → 教师调整与确认</div></div>`;
     case 'cycle': return `<div class="pd-cycle-art">${slide.items.map((x,i)=>`<div class="pd-cycle-step"><span>${String(i+1).padStart(2,'0')}</span><strong>${esc(x)}</strong><small>${['核对来源','提供可编辑建议','决定是否发放','产生新的作答','验证是否改进'][i]}</small></div>`).join('')}<div class="pd-cycle-loop">新证据回到下一轮学情判断</div></div>`;
     case 'matrix': return `<div class="pd-matrix-art">${slide.items.map((x,i)=>`<div><span>0${i+1} / 评价维度</span><strong>${esc(x)}</strong><small>由教师结合记录填写</small></div>`).join('')}</div>`;

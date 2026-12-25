@@ -32,7 +32,7 @@ export async function essayDocument(essays,failures=[]){
   }
   if(!children.length)children.push(new Paragraph({text:'暂无可导出的润色结果。'}));
   const document=new Document({
-    creator:'蛾术时修',
+    creator:'课业时修',
     title:essays.length===1?clean(essays[0].title):'作文润色结果',
     sections:[{properties:{page:{margin:{top:1134,right:1134,bottom:1134,left:1134}}},children}]
   });
