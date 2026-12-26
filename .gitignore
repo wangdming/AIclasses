@@ -29,6 +29,7 @@ __pycache__/
 *.jpeg
 *.png
 !**/小程序原型/assets/share.png
+!**/小程序原型/assets/logo.png
 *.webp
 *.heic
 project.private.config.json

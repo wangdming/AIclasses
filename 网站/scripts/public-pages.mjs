@@ -52,7 +52,7 @@ export const intro = `<h1><img src="/logo.png" width="44" height="44" style="ver
       <a href="/grading/teacher.html">教师工作台 <small>登录后查看班级作业</small></a>
       <a href="${repo}">AIclasses <small>GitHub 开源项目</small></a>
     </div>
-    <p>课业时修是${company}面向中小学教师的网站。配套微信小程序「课业时修」帮助老师布置和收取作业，老师可在网页工作台复核批改建议、查看学生学情。</p>
+    <p>课业时修由${company}提供。中小学教师可以用微信小程序布置和收取作业，在网页工作台复核批改建议、查看学生学情。</p>
   </section>`;
 
 export const product = `<main id="top" class="catalog shell">

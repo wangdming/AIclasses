@@ -65,8 +65,8 @@ const rosterSearchVersion = await assetVersion('grading/roster-search.js');
 const talkRecordsScriptVersion = await assetVersion('grading/talk-records.js');
 const talkRecordsStyleVersion = await assetVersion('grading/talk-records.css');
 const deckStyleVersion = await assetVersion('decks/deck.css');
-const productDeckStyleVersion = await assetVersion('decks/eshuxiushi.css');
-const productDeckScriptVersion = await assetVersion('decks/eshuxiushi.js');
+const productDeckStyleVersion = await assetVersion('decks/keyeshixiu.css');
+const productDeckScriptVersion = await assetVersion('decks/keyeshixiu.js');
 const combinedStyleVersion = await assetVersion('decks/combined.css');
 const deckScriptVersion = await assetVersion('decks/deck.js');
 const policies = JSON.parse(await readFile(join(siteDir, 'src/decks/support-policies.json'), 'utf8'));
@@ -166,7 +166,7 @@ const home = `<main id="top" class="catalog shell">
     <div class="catalog-links">
       <a href="/decks/combined.html">政策、进展与师生课程 <small>合辑 · 46 页</small></a>
       <a href="/decks/ai-courses.html">学生课程 <small>8 页</small></a>
-      <a href="/decks/eshuxiushi.html">课业时修 <small>教师工具 · 36 页</small></a>
+      <a href="/decks/keyeshixiu.html">课业时修 <small>教师工具 · 36 页</small></a>
     </div>
   </section>
   <section id="courses">
@@ -268,6 +268,7 @@ await copyFile(join(siteDir, 'src', 'ui-components.css'), join(outDir, 'ui-compo
 await copyFile(join(siteDir, 'src', 'micro-interactions.js'), join(outDir, 'micro-interactions.js'));
 await copyFile(join(siteDir, 'src', 'components.html'), join(outDir, 'components.html'));
 await copyFile(join(siteDir, 'src', 'components-demo.js'), join(outDir, 'components-demo.js'));
+await rm(join(outDir, 'decks'), { recursive: true, force: true });
 await cp(join(siteDir, 'src', 'decks'), join(outDir, 'decks'), { recursive: true, force: true });
 await rm(join(outDir, 'grading'), { recursive: true, force: true });
 await cp(join(siteDir, 'src', 'grading'), join(outDir, 'grading'), { recursive: true, force: true });
@@ -337,10 +338,10 @@ const draftsPage = join(outDir, 'grading', 'drafts.html');
 await writeFile(draftsPage, (await readFile(draftsPage, 'utf8'))
   .replace('/grading/drafts.css', `/grading/drafts.css?v=${draftsStyleVersion}`)
   .replace('/grading/drafts.js', `/grading/drafts.js?v=${draftsScriptVersion}`));
-for (const name of ['ai-courses.html', 'eshuxiushi.html', 'combined.html']) {
+for (const name of ['ai-courses.html', 'keyeshixiu.html', 'combined.html']) {
   const target = join(outDir, 'decks', name);
   const html = await readFile(target, 'utf8');
-  await writeFile(target, html.replace('/decks/deck.css', `/decks/deck.css?v=${deckStyleVersion}`).replace('/decks/combined.css', `/decks/combined.css?v=${combinedStyleVersion}`).replace('/decks/deck.js', `/decks/deck.js?v=${deckScriptVersion}`).replace('/decks/eshuxiushi.css', `/decks/eshuxiushi.css?v=${productDeckStyleVersion}`).replace('/decks/eshuxiushi.js', `/decks/eshuxiushi.js?v=${productDeckScriptVersion}`));
+  await writeFile(target, html.replace('/decks/deck.css', `/decks/deck.css?v=${deckStyleVersion}`).replace('/decks/combined.css', `/decks/combined.css?v=${combinedStyleVersion}`).replace('/decks/deck.js', `/decks/deck.js?v=${deckScriptVersion}`).replace('/decks/keyeshixiu.css', `/decks/keyeshixiu.css?v=${productDeckStyleVersion}`).replace('/decks/keyeshixiu.js', `/decks/keyeshixiu.js?v=${productDeckScriptVersion}`));
 }
 await writeFile(join(outDir, 'robots.txt'), robots);
 await writeFile(join(outDir, 'sitemap.xml'), sitemap);
@@ -349,7 +350,7 @@ async function addGlassStyles(directory){
     const path=join(directory,entry.name);
     if(entry.isDirectory()){await addGlassStyles(path);continue;}
     if(!entry.isFile()||!entry.name.endsWith('.html'))continue;
-    if(path===join(outDir,'decks','eshuxiushi.html')){
+    if(path===join(outDir,'decks','keyeshixiu.html')){
       const deck=await readFile(path,'utf8');
       await writeFile(path,deck.replace('</head>',`<link rel="icon" type="image/png" href="/logo.png"><link rel="stylesheet" href="/minimal.css?v=${minimalVersion}"></head>`));
       continue;

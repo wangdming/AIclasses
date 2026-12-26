@@ -16,7 +16,7 @@ const raw = `
 作业发布与收集|12 / MINI PROGRAM|小程序：提交与收件统计|家长提交作业后，教师可以查看收件情况。|phone:mini|小程序应用方案 · 参考界面|家长提交;作业登记;提交统计;教师核对|界面参考图 · 非运行截图
 作业发布与收集|13 / RESILIENCE|上传中断后，可以继续|逐张保存上传状态；恢复时只补缺失照片。|steps|作文草稿批量上传已实现|登记照片;逐张上传;中断后对账;补齐后处理|已有上传不必重来
 作业批改|CHAPTER 03 / REVIEW HOMEWORK|作业批改|普通作业、作文和限时作业生成可核对的批改结果，教师结合原图与标准确认。|chapter|现有网页辅助批改功能|普通作业;作文批改;作文润色;限时作业|结果始终保留核对依据
-作业批改|15 / HOMEWORK|普通作业：从照片到批改建议|识别作业内容，标出错处并提出旁批建议，供教师对照原图核查。|screen:grading|现有网页功能|照片识别;题目分析;位置标注;教师核对|真实界面 · 姓名学号已遮盖
+作业批改|15 / HOMEWORK|普通作业：从照片到批改建议|识别作业内容，标出错处并提出旁批建议，供教师对照原图核查。|screen:grading|现有网页功能|照片识别;题目分析;位置标注;教师核对|功能布局示意
 作业批改|16 / ANNOTATION|旁批定位：指出问题所在|在批改图上对应错处位置，并在旁侧写出说明，方便教师核对。|paper|现有批改产物形式|原图保留;错处定位;答案说明;独立产物|无学生内容的示意图
 作业批改|17 / COMPOSITION|作文旁批：逐处给出建议|目前按四、六年级作文标准评分并对应原文位置给出建议；教师核对分数和评语。|screen:composition|四、六年级评分 · 教师核对|评分标准;原文定位;亮点建议;教师调整|真实界面 · 姓名学号已遮盖
 作业批改|18 / DRAFTS|作文草稿：识别、润色、导出|批量分篇后，教师可校正原文、编辑润色稿并导出 Word。|screen:drafts|现有网页功能|批量分篇;原文校正;修改说明;Word 导出|真实界面 · 姓名学号已遮盖
@@ -103,7 +103,7 @@ function screenshot(slide) {
 function phone(slide) {
   const galleryMarkup = gallery(slide);
   if (galleryMarkup) return galleryMarkup;
-  const body = `<div class="pd-phone-status">9:41 <span>•••</span></div><div class="pd-phone-title">课业时修</div><div class="pd-phone-hero"><span>WORKSPACE</span><strong>${esc(slide.items[0])}</strong></div>${slide.items.slice(1).map((x,i)=>`<div class="pd-phone-row"><span class="pd-phone-dot">${i+1}</span>${esc(x)}<span class="pd-phone-chevron">›</span></div>`).join('')}<div class="pd-phone-bottom">功能布局示意</div>`;
+  const body = `<div class="pd-phone-status">9:41 <span>•••</span></div><div class="pd-phone-title"><img src="/logo.png" width="19" height="19" style="vertical-align:middle;margin-right:5px" alt="">课业时修</div><div class="pd-phone-hero"><span>WORKSPACE</span><strong>${esc(slide.items[0])}</strong></div>${slide.items.slice(1).map((x,i)=>`<div class="pd-phone-row"><span class="pd-phone-dot">${i+1}</span>${esc(x)}<span class="pd-phone-chevron">›</span></div>`).join('')}<div class="pd-phone-bottom">功能布局示意</div>`;
   return `<div class="pd-phone-frame"><div class="pd-phone-notch"></div>${body}</div><div class="pd-phone-orbit" aria-hidden="true"></div>`;
 }
 function visual(slide) {

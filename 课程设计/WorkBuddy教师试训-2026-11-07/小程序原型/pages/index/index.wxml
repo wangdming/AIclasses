@@ -1,7 +1,7 @@
 <loading-skeleton wx:if="{{loading}}" variant="home"/>
 <view wx:else class="home">
   <view class="hero">
-    <view class="eyebrow">课业时修</view>
+    <view class="eyebrow"><image class="brand-logo" src="/assets/logo.png" mode="aspectFit" />课业时修</view>
     <view class="title">请选择身份</view>
     <view class="intro">选择一次，之后会直接进入你的工作页面。</view>
   </view>
