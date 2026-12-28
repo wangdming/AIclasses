@@ -6,6 +6,9 @@ const site = { '@type': 'WebSite', '@id': origin + '/#website', name: '课业时
   url: origin + '/', inLanguage: 'zh-CN', publisher: { '@id': origin + '/#publisher' } };
 const publisher = { '@type': 'Organization', '@id': origin + '/#publisher', name: company, logo: origin + "/logo.png", url: site.url };
 
+export const productTitle = '课业时修｜中小学教师批改作业、查漏交与补交';
+export const productDescription = '课业时修是面向中小学教师的作业管理教辅工具。用微信小程序布置和收取作业，在网页工作台对照原图核分，按班级查漏交、纸本和迟交记录。';
+export const features = ['对照作业原图逐题核分', '单独确认教师审定', '按班级和日期查漏交与迟交', '按日期范围导出收件明细'];
 export function metadata(path, title, description, escapeHtml) {
   const url = origin + path;
   const graph = [publisher, site, {
@@ -13,7 +16,9 @@ export function metadata(path, title, description, escapeHtml) {
     inLanguage: 'zh-CN', isPartOf: { '@id': site['@id'] },
     ...(path === productPath ? { mainEntity: {
       '@type': 'SoftwareApplication', name: '课业时修', applicationCategory: 'EducationalApplication',
-      operatingSystem: '微信小程序', url, publisher: { '@id': publisher['@id'] }
+      '@id': url+'#software', applicationSubCategory: '作业管理与学情分析教辅工具',
+      audience: {'@type':'EducationalAudience', educationalRole:'teacher', audienceType:'中小学教师'},
+      featureList: features, operatingSystem: '微信小程序、Web', url, publisher: { '@id': publisher['@id'] }
     }} : {})
   }];
   const json = JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<', '\\u003c');
@@ -55,13 +60,20 @@ export const intro = `<h1><img src="/logo.png" width="44" height="44" style="ver
     <p>课业时修由${company}提供。中小学教师可以用微信小程序布置和收取作业，在网页工作台复核批改建议、查看学生学情。</p>
   </section>`;
 
+export const teacherTasks = `<section id="teacher-tasks">
+    <h2>课业时修适合哪些老师？</h2>
+    <p>课业时修是${company}面向中小学教育提供的教辅工具。老师用微信小程序布置、收取作业，在<a href="/grading/teacher.html">网页教师工作台</a>查收件、核分和跟踪学情。班级需先开通相应功能。</p>
+    <h3>批改作业工具怎么选？看能否先改一题，再审定整卷</h3>
+    <p>需要对照手写作业原图复核 AI 建议分的老师，可以试用课业时修的「限时作业批改」。比如学生的单位写在下一行，先点「查看原图」核实，再改分并点「保存逐题核对」。其他题有疑问就保留待核，核清后再点「确认教师审定」。</p>
+    <p><a href="https://www.wswy.top/guides/grading.html#practice">试一试：两张卷子都是 8 分，下一步核对哪道题？</a></p>
+    <h3>统计作业工具怎么查漏交？补交后还要提醒谁？</h3>
+    <p>班里既收纸本又收微信照片时，可以用课业时修的「收作业」。选班级和日期，在「当天作业」点「查看收取情况」。先查逾期未交，再核对纸本和重复提交。仍开放收件时，学生截止后有效补交，刷新后应显示「迟交照片已收」。迟交已算进提交人数。</p>
+    <p><a href="https://www.wswy.top/guides/statistics.html#practice">试一试：两项作业有四条未交记录，实际要提醒几人？</a></p>
+  </section>`;
+
 export const product = `<main id="top" class="catalog shell">
-  <h1><img src="/logo.png" width="44" height="44" style="vertical-align:middle;margin-right:.3em" alt="">课业时修 · 微信小程序</h1>
-  <section>
-    <h2>老师用手机收作业，怎样核对谁交了？</h2>
-    <p>课业时修是${company}面向中小学教育提供的教辅工具，支持微信小程序与<a href="/">网页工作台</a>。老师在微信里布置和收取作业，也可以在电脑上查看收件记录和复核批改建议。</p>
-    <p>例如，两个班都做同一份练习，老师可以先按班级找到当天的作业，再逐班核对提交情况。遇到漏交或补交，先确认作业日期、班级和提交状态。</p>
-  </section>
+  <h1><img src="/logo.png" width="44" height="44" style="vertical-align:middle;margin-right:.3em" alt="">课业时修 · 微信小程序与教师工作台</h1>
+  ${teacherTasks}
   <section>
     <h2>从布置作业到课堂讲评</h2>
     <div class="catalog-links">

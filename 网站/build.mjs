@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { marked } from 'marked';
 import './scripts/build-combined.mjs';
-import { metadata, intro, product, productPath, company, robots, sitemap } from './scripts/public-pages.mjs';
+import { metadata, intro, product, productPath, productTitle, productDescription, company, robots, sitemap } from './scripts/public-pages.mjs';
 
 const siteDir = dirname(fileURLToPath(import.meta.url));
 const projectDir = resolve(siteDir, '..');
@@ -211,7 +211,7 @@ await mkdir(materialsDir, { recursive: true });
 await mkdir(join(outDir, 'courseware'), { recursive: true });
 await copyFile(resolve(projectDir, '课件/可信文化问答助手-互动课件样章.html'), join(outDir, 'courseware/sample.html'));
 await writeFile(join(outDir, 'index.html'), page('/', '课业时修｜教师作业管理、学情分析与中小学 AI 课程', `课业时修由${company}运营，提供课业时修微信小程序介绍、教师工作台入口和中小学 AI 课程方案。`, home));
-await writeFile(join(outDir, productPath.slice(1)), page(productPath, '课业时修微信小程序｜作业布置、收交与教师复核', '了解课业时修如何帮助中小学教师布置作业、核对家长提交的照片、复核批改建议和跟踪学生学情。', product));
+await writeFile(join(outDir, productPath.slice(1)), page(productPath, productTitle, productDescription, product));
 for (const doc of docs) {
   const sourcePath = resolve(projectDir, doc.file);
   const markdown = await readFile(sourcePath, 'utf8');

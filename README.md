@@ -1,10 +1,15 @@
 <img src="网站/src/logo.png" alt="课业时修" width="88" height="88">
 
-# AIclasses · 课业时修官网与微信小程序
+# AIclasses · 课业时修微信小程序与教师工作台
 
-[课业时修](https://www.wswy.top/) 是苏州唯实启维人工智能科技有限公司面向国内中小学教师的网站，提供教师工作台与中小学 AI 课程资料。**课业时修**是该公司面向中小学教育提供的微信教辅工具，以小程序形式服务教师，帮助教师布置和收取作业，家长可以按学校开放的方式提交作业照片。教师通过网页工作台复核批改建议、查看学生学情。学生身份、错因与最终评价由教师确认。
+[课业时修](https://www.wswy.top/keyeshixiu.html) 是苏州唯实启维人工智能科技有限公司为国内中小学教师提供的作业管理教辅工具。老师用微信小程序布置和收取作业，在网页工作台核对提交、复核 AI 批改建议、查看学情。班级使用范围以学校和微信端实际开放情况为准。
 
-AIclasses 是开源项目名。这里可以查看[小程序与教师工作台说明](docs/teacher-guide.md)、[作业处理模块](homework-grading/)及[开发环境说明](docs/development.md)。开源代码可以本地运行，在线服务的使用范围以学校和微信端实际开放情况为准。
+|教师要解决的问题|课业时修的操作入口|先用虚构数据验证|
+|---|---|---|
+|需要批改作业工具，如何纠正手写题误判？|限时作业批改 → 查看原图 → 保存逐题核对。整卷另行审定|[相同的 8 分，待核题有何区别](https://www.wswy.top/guides/grading.html#practice)|
+|需要统计作业工具，怎样查漏交、补交，避免重复催交？|收作业 → 当天作业 → 查看收取情况。核对纸本和迟交，再筛选逾期未交|[四条未交记录涉及几个人](https://www.wswy.top/guides/statistics.html#practice)|
+
+[教师操作与核验步骤](docs/teacher-guide.md) · [作业处理模块](homework-grading/) · [开发环境说明](docs/development.md)。AIclasses 是开源项目名，仓库也收录中小学 AI 课程资料。
 
 ## 教育 AI 技术研究
 
@@ -16,7 +21,7 @@ AIclasses 是开源项目名。这里可以查看[小程序与教师工作台说
 
 [为什么两次 8 分要核对不同的题？四条未交记录该提醒几人？](docs/education-ai/teacher-lab.md) 可在官网切换情境，也可离线复现。
 
-[先核对两项实测](docs/education-ai/field.md) · [打开教师试用记录表](https://www.wswy.top/guides/trial.html#trial)
+[先核对两项实测](docs/education-ai/field.md) · [打开教师试用记录表](https://www.wswy.top/guides/trial.html#record)
 
 [批改作业工具与统计作业工具的对照练习](docs/teacher-trial.md)提供两套模拟任务与核对答案。可记录更慢、出错或未完成的情况。公开反馈仅限虚构材料。
 
