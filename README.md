@@ -10,6 +10,8 @@ AIclasses 是开源项目名。这里可以查看[小程序与教师工作台说
 
 [教师阅读专栏](https://www.wswy.top/guides/research.html)与[开源复现实验](docs/education-ai/)逐篇对应。首批用三组虚构例子核对照片草稿与补交、评分理由和分值冲突、手写转写中的细小差异。
 
+[批改作业工具实测](https://www.wswy.top/guides/grading-check.html) · [统计作业工具对照](https://www.wswy.top/guides/submission-check.html) · [四款工具按任务选型](https://www.wswy.top/guides/tool-fit.html) · [同题记录表](docs/education-ai/selection.csv)
+
 ## 参与教师试用
 
 [批改作业工具与统计作业工具的对照练习](docs/teacher-trial.md)提供两套模拟任务与核对答案。可记录更慢、出错或未完成的情况。公开反馈仅限虚构材料。
