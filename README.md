@@ -6,6 +6,10 @@
 
 AIclasses 是开源项目名。这里可以查看[小程序与教师工作台说明](docs/teacher-guide.md)、[作业处理模块](homework-grading/)及[开发环境说明](docs/development.md)。开源代码可以本地运行，在线服务的使用范围以学校和微信端实际开放情况为准。
 
+## 教育 AI 技术研究
+
+[教师阅读专栏](https://www.wswy.top/guides/research.html)与[开源复现实验](docs/education-ai/)逐篇对应。首批用三组虚构例子核对照片草稿与补交、评分理由和分值冲突、手写转写中的细小差异。
+
 ## 参与教师试用
 
 [批改作业工具与统计作业工具的对照练习](docs/teacher-trial.md)提供两套模拟任务与核对答案。可记录更慢、出错或未完成的情况。公开反馈仅限虚构材料。
