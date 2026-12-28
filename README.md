@@ -14,6 +14,8 @@ AIclasses 是开源项目名。这里可以查看[小程序与教师工作台说
 
 ## 参与教师试用
 
+[先核对两项实测](docs/education-ai/field.md) · [打开教师试用记录表](https://www.wswy.top/guides/trial.html#trial)
+
 [批改作业工具与统计作业工具的对照练习](docs/teacher-trial.md)提供两套模拟任务与核对答案。可记录更慢、出错或未完成的情况。公开反馈仅限虚构材料。
 
 ## 教师可以用两份样例试一试

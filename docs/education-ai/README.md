@@ -1,8 +1,8 @@
 # 教育 AI 技术研究 · 可复现实验
 
-课业时修研发团队整理。两批实验均可离线复现。网页文章面向中小学教师，这里保留输入、断言和修改建议。
+课业时修研发团队整理。各组实验均可离线复现。网页文章面向中小学教师，这里保留输入、断言和修改建议。
 
-在仓库根目录用 Node.js 22.24.0 运行。脚本仅使用虚构数据，无需登录、模型密钥或数据库。
+在仓库根目录用 Node.js 22.24.0 运行。以下首批脚本仅使用虚构数据，无需登录、模型密钥或数据库。
 
 ```sh
 node docs/education-ai/replay.mjs
@@ -12,6 +12,8 @@ node --test homework-grading/server/test/collection-status.test.js homework-grad
 若本地缺少模块，按[开发说明](../development.md)安装锁定依赖。2026-12-28 在公开代码基线 `cb94183` 上运行[复现脚本](replay.mjs)通过，上述三份原有测试共 13 项通过。仅验证函数行为，不衡量教学效果或模型准确率。
 
 ## 批改和统计工具的选型实验
+
+[补充实验与教师核对步骤](field.md)包括逐题复核和真实 PostgreSQL 收件查询，数据库实验另需本地 PostgreSQL 命令行工具。
 
 [下载同题对照记录表](selection.csv) · [实验代码](selection.mjs) · [教师操作说明](../teacher-guide.md)
 
