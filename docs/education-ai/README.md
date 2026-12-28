@@ -13,6 +13,8 @@ node --test homework-grading/server/test/collection-status.test.js homework-grad
 
 ## 批改和统计工具的选型实验
 
+[为什么两次 8 分要核对不同的题？四条未交记录该提醒几人？](teacher-lab.md) 可在官网切换情境，也可离线复现。
+
 [补充实验与教师核对步骤](field.md)包括逐题复核和真实 PostgreSQL 收件查询，数据库实验另需本地 PostgreSQL 命令行工具。
 
 [下载同题对照记录表](selection.csv) · [实验代码](selection.mjs) · [教师操作说明](../teacher-guide.md)
