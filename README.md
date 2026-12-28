@@ -9,6 +9,8 @@
 |需要批改作业工具，如何纠正手写题误判？|限时作业批改 → 查看原图 → 保存逐题核对。整卷另行审定|[相同的 8 分，待核题有何区别](https://www.wswy.top/guides/grading.html#practice)|
 |需要统计作业工具，怎样查漏交、补交，避免重复催交？|收作业 → 当天作业 → 查看收取情况。核对纸本和迟交，再筛选逾期未交|[四条未交记录涉及几个人](https://www.wswy.top/guides/statistics.html#practice)|
 
+**用两道题和一个截止时间检查工具。** [零分与未判分](docs/teacher-guide.md#批改作业工具如何区分零分和未判分)会怎样影响合计？[截止时提交、迟交和重复提交](docs/teacher-guide.md#统计作业工具怎样避免把订正重交算成首次补交)各该提醒谁？[在本地复现九种情况](docs/education-ai/teacher-checkpoints.mjs)，只使用虚构输入。
+
 [教师操作与核验步骤](docs/teacher-guide.md) · [作业处理模块](homework-grading/) · [开发环境说明](docs/development.md)。AIclasses 是开源项目名，仓库也收录中小学 AI 课程资料。
 
 ## 教育 AI 技术研究
