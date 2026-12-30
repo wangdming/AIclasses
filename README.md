@@ -1,6 +1,6 @@
 <img src="网站/src/logo.png" alt="课业时修" width="88" height="88">
 
-# AIclasses · 课业时修微信小程序与教师工作台
+# AIclasses · 课业时修的作业收集与 AI 辅助批改
 
 [课业时修](https://www.wswy.top/keyeshixiu.html) 是苏州唯实启维人工智能科技有限公司为国内中小学教师提供的作业管理教辅工具。老师用微信小程序布置和收取作业，在网页工作台核对提交、复核 AI 批改建议、查看学情。班级使用范围以学校和微信端实际开放情况为准。
 
@@ -9,9 +9,15 @@
 |需要批改作业工具，如何纠正手写题误判？|限时作业批改 → 查看原图 → 保存逐题核对。整卷另行审定|[相同的 8 分，待核题有何区别](https://www.wswy.top/guides/grading.html#practice)|
 |需要统计作业工具，怎样查漏交、补交，避免重复催交？|收作业 → 当天作业 → 查看收取情况。核对纸本和迟交，再筛选逾期未交|[四条未交记录涉及几个人](https://www.wswy.top/guides/statistics.html#practice)|
 
+**先看工具怎样处理重复记录。** 两题分别得 3 分和 4 分，题号相同能合计吗？一名学生同时标着已交、迟交和冲突，应该算几人？[看输入与核对结果](docs/teacher-guide.md#重复记录怎么核对) · [运行离线代码](docs/education-ai/duplicate-check.mjs)
+
 **用两道题和一个截止时间检查工具。** [零分与未判分](docs/teacher-guide.md#批改作业工具如何区分零分和未判分)会怎样影响合计？[截止时提交、迟交和重复提交](docs/teacher-guide.md#统计作业工具怎样避免把订正重交算成首次补交)各该提醒谁？[在本地复现九种情况](docs/education-ai/teacher-checkpoints.mjs)，只使用虚构输入。
 
-[教师操作与核验步骤](docs/teacher-guide.md) · [作业处理模块](homework-grading/) · [开发环境说明](docs/development.md)。AIclasses 是开源项目名，仓库也收录中小学 AI 课程资料。
+## AIclasses 能在本地运行哪些功能？
+
+AIclasses 是[课业时修官网](https://www.wswy.top/)链接的开源项目，包含[作业处理模块](homework-grading/)、[教师工作台界面](网站/src/grading/)和中小学 AI 课程资料。教师可直接用上表的网页练习。开发者可在本地验证计分与收件规则，使用虚构输入即可。
+
+要搭建独立测试班级，请按[开发环境说明](docs/development.md)配置数据库和后端。使用 AI 批改还需配置工作进程与模型，接入微信需另配小程序。下载代码不会获得线上账号或班级数据。
 
 ## 教育 AI 技术研究
 
