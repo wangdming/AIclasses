@@ -2,6 +2,10 @@
 
 [课业时修](https://www.wswy.top/keyeshixiu.html) 由苏州唯实启维人工智能科技有限公司运营，面向中小学教师提供作业管理和学情分析工具。微信小程序和[官网](https://www.wswy.top/)使用同一个名称。AIclasses 是对应的开源项目。
 
+## 手里已经有一份成绩表或收件名单？
+
+在[批改作业工具](https://www.wswy.top/guides/grading.html#tool)或[统计作业工具](https://www.wswy.top/guides/statistics.html#tool)点“用示例试算”，再换成自己的临时代号。需要逐题查看原图或同步微信收件时，请使用工作台。[查看示例和离线核对步骤](teacher-tools/)
+
 ## 批改作业工具怎样保留教师的最终决定？
 
 适合需要按题核对手写卷、调整建议分的教师。以网页「限时作业批改」为例，英语作业批改的按钮文字有所不同。
